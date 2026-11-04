@@ -51,3 +51,6 @@ temp/
 # Local-only files
 services/db/SEED_CREDENTIALS.md
 ~$*
+
+# Contains students phone numbers; do not publish
+docs/submission/K4.txt

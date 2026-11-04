@@ -1,0 +1,3161 @@
+{
+ "u1-php": [
+  {
+   "path": "services/php-estimator/README.md",
+   "size": 2485,
+   "lines": 52,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/php-estimator/public/assets/css/app.css",
+   "size": 3971,
+   "lines": 108,
+   "bin": false,
+   "purpose": "PS Laser — classic Bootstrap 4 look, brand orange #EF7D00, Roboto"
+  },
+  {
+   "path": "services/php-estimator/public/assets/img/favicon.png",
+   "size": 85504,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/php-estimator/public/assets/img/ps-laser-logo.png",
+   "size": 220787,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/php-estimator/public/download.php",
+   "size": 4557,
+   "lines": 115,
+   "bin": false,
+   "purpose": "\"Download my estimate\" — generates a .txt or .csv file on the fly."
+  },
+  {
+   "path": "services/php-estimator/public/enquiry.php",
+   "size": 11602,
+   "lines": 256,
+   "bin": false,
+   "purpose": "Enquiry + drawing upload (Unit I: form handling, e-mail validation, file upload handling, MySQL with PHP, try/catch/finally, sessions)."
+  },
+  {
+   "path": "services/php-estimator/public/index.php",
+   "size": 21880,
+   "lines": 394,
+   "bin": false,
+   "purpose": "PS Laser — Instant Estimate (front controller for the estimator form)."
+  },
+  {
+   "path": "services/php-estimator/public/learn-php.php",
+   "size": 9187,
+   "lines": 162,
+   "bin": false,
+   "purpose": "\"How this estimator works\" — a viva-friendly page about PHP itself: introduction, features, how a PHP script runs, syntax, and a tiny live sample whose output is produced by this very request."
+  },
+  {
+   "path": "services/php-estimator/public/stats.php",
+   "size": 6643,
+   "lines": 139,
+   "bin": false,
+   "purpose": "Estimate log & stats — reads the tail of storage/logs/estimates.log (file handling) and summarises it with array functions (array_column, array_count_values, array_filter, array_sum, arsort)."
+  },
+  {
+   "path": "services/php-estimator/src/Database.php",
+   "size": 7221,
+   "lines": 180,
+   "bin": false,
+   "purpose": "MySQL with PHP (Unit I) — one shared PDO connection."
+  },
+  {
+   "path": "services/php-estimator/src/EstimateLog.php",
+   "size": 4182,
+   "lines": 128,
+   "bin": false,
+   "purpose": "File handling (Unit I): an append-only text log of estimates/events."
+  },
+  {
+   "path": "services/php-estimator/src/Estimator.php",
+   "size": 8017,
+   "lines": 203,
+   "bin": false,
+   "purpose": "Laser-cutting price estimator — implements the formula in services/CONTRACT.md."
+  },
+  {
+   "path": "services/php-estimator/src/Uploader.php",
+   "size": 4897,
+   "lines": 117,
+   "bin": false,
+   "purpose": "Drawing upload handling (Unit I: form handling + file handling + security)."
+  },
+  {
+   "path": "services/php-estimator/src/bootstrap.php",
+   "size": 4023,
+   "lines": 117,
+   "bin": false,
+   "purpose": "Bootstrap — every page starts with: require __DIR__ ."
+  },
+  {
+   "path": "services/php-estimator/src/config.php",
+   "size": 2354,
+   "lines": 61,
+   "bin": false,
+   "purpose": "PS Laser PHP Estimator — configuration."
+  },
+  {
+   "path": "services/php-estimator/src/exceptions.php",
+   "size": 1185,
+   "lines": 47,
+   "bin": false,
+   "purpose": "Custom exception classes (Unit I: exception handling)."
+  },
+  {
+   "path": "services/php-estimator/src/functions.php",
+   "size": 12846,
+   "lines": 369,
+   "bin": false,
+   "purpose": "Pure helper functions (Unit I: functions, string manipulation, arrays)."
+  },
+  {
+   "path": "services/php-estimator/storage/.htaccess",
+   "size": 33,
+   "lines": 3,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/php-estimator/templates/error.php",
+   "size": 1768,
+   "lines": 37,
+   "bin": false,
+   "purpose": "Error page rendered by the global set_exception_handler in src/bootstrap.php."
+  },
+  {
+   "path": "services/php-estimator/templates/footer.php",
+   "size": 1915,
+   "lines": 37,
+   "bin": false,
+   "purpose": "Layout partial — closes , prints the footer and scripts."
+  },
+  {
+   "path": "services/php-estimator/templates/header.php",
+   "size": 3790,
+   "lines": 71,
+   "bin": false,
+   "purpose": "Layout partial — included by every page with: require APP_ROOT ."
+  }
+ ],
+ "u1-laravel": [
+  {
+   "path": "services/laravel-admin/.dockerignore",
+   "size": 153,
+   "lines": 12,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/.editorconfig",
+   "size": 252,
+   "lines": 19,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/.env.example",
+   "size": 1267,
+   "lines": 71,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/.gitattributes",
+   "size": 186,
+   "lines": 12,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/Dockerfile",
+   "size": 922,
+   "lines": 22,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/README.md",
+   "size": 5083,
+   "lines": 68,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Console/Commands/PslaserReport.php",
+   "size": 3252,
+   "lines": 78,
+   "bin": false,
+   "purpose": "Custom Artisan command: php artisan pslaser:report [--days=30] Prints enquiry, quote and work-order statistics for the last N days."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Controllers/Auth/LoginController.php",
+   "size": 1175,
+   "lines": 42,
+   "bin": false,
+   "purpose": "Prevent session fixation: new session id after login."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Controllers/Controller.php",
+   "size": 77,
+   "lines": 9,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Controllers/DashboardController.php",
+   "size": 1442,
+   "lines": 42,
+   "bin": false,
+   "purpose": "Single-action (invokable) controller for the dashboard."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Controllers/EnquiryController.php",
+   "size": 1738,
+   "lines": 48,
+   "bin": false,
+   "purpose": "Route::resource('enquiries')->only(['index', 'show', 'update'])"
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Controllers/MachineController.php",
+   "size": 2385,
+   "lines": 72,
+   "bin": false,
+   "purpose": "Full resource controller: index, create, store, show, edit, update, destroy."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Controllers/QuoteController.php",
+   "size": 771,
+   "lines": 27,
+   "bin": false,
+   "purpose": "Read-only list of saved estimates (created by the PHP estimator / Spring API)."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Controllers/RateController.php",
+   "size": 2650,
+   "lines": 70,
+   "bin": false,
+   "purpose": "Rate card editor: bulk-edit the `rates` table + estimator `settings`."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Controllers/ServiceController.php",
+   "size": 1764,
+   "lines": 57,
+   "bin": false,
+   "purpose": "Route::resource('services')->except('show')"
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Controllers/WorkOrderController.php",
+   "size": 3292,
+   "lines": 96,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Controllers/WorkOrderEventController.php",
+   "size": 1003,
+   "lines": 28,
+   "bin": false,
+   "purpose": "Nested resource: POST /work-orders/{work_order}/events"
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Middleware/EnsureUserHasRole.php",
+   "size": 1150,
+   "lines": 40,
+   "bin": false,
+   "purpose": "Route middleware `role:admin,staff` (alias registered in bootstrap/app.php)."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Requests/LoginRequest.php",
+   "size": 2239,
+   "lines": 75,
+   "bin": false,
+   "purpose": "Validates the login form and performs the authentication attempt."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Requests/MachineRequest.php",
+   "size": 1574,
+   "lines": 48,
+   "bin": false,
+   "purpose": "Used by MachineController@store and @update."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Requests/ServiceRequest.php",
+   "size": 1002,
+   "lines": 35,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Requests/StoreWorkOrderEventRequest.php",
+   "size": 516,
+   "lines": 24,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Requests/UpdateEnquiryStatusRequest.php",
+   "size": 455,
+   "lines": 23,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Requests/UpdateRatesRequest.php",
+   "size": 1087,
+   "lines": 38,
+   "bin": false,
+   "purpose": "Bulk rate-card edit."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Requests/UpdateSettingsRequest.php",
+   "size": 726,
+   "lines": 26,
+   "bin": false,
+   "purpose": "Estimator settings (bend rate, powder coat rate, GST, rates_are_sample)."
+  },
+  {
+   "path": "services/laravel-admin/app/Http/Requests/WorkOrderRequest.php",
+   "size": 1527,
+   "lines": 46,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Models/AuditLog.php",
+   "size": 1107,
+   "lines": 33,
+   "bin": false,
+   "purpose": "Laravel-owned table admin_audit_logs (see its migration): who changed what."
+  },
+  {
+   "path": "services/laravel-admin/app/Models/Enquiry.php",
+   "size": 2350,
+   "lines": 77,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Models/Machine.php",
+   "size": 1543,
+   "lines": 49,
+   "bin": false,
+   "purpose": "Work orders reference machines by slug (shared schema), not by id."
+  },
+  {
+   "path": "services/laravel-admin/app/Models/Material.php",
+   "size": 595,
+   "lines": 24,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Models/Quote.php",
+   "size": 1767,
+   "lines": 60,
+   "bin": false,
+   "purpose": "Saved price estimates (created by the PHP estimator / Spring API)."
+  },
+  {
+   "path": "services/laravel-admin/app/Models/Rate.php",
+   "size": 1130,
+   "lines": 41,
+   "bin": false,
+   "purpose": "Estimator rate card row (SAMPLE prices while is_sample = 1)."
+  },
+  {
+   "path": "services/laravel-admin/app/Models/Service.php",
+   "size": 863,
+   "lines": 34,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Models/Setting.php",
+   "size": 794,
+   "lines": 32,
+   "bin": false,
+   "purpose": "Key/value settings table — string primary key `key`."
+  },
+  {
+   "path": "services/laravel-admin/app/Models/Upload.php",
+   "size": 1046,
+   "lines": 39,
+   "bin": false,
+   "purpose": "Drawing files (DXF/DWG/PDF/images) uploaded with an enquiry by the PHP/Node services."
+  },
+  {
+   "path": "services/laravel-admin/app/Models/User.php",
+   "size": 1332,
+   "lines": 51,
+   "bin": false,
+   "purpose": "Shared `users` table (services/db/schema.sql)."
+  },
+  {
+   "path": "services/laravel-admin/app/Models/WorkOrder.php",
+   "size": 2560,
+   "lines": 78,
+   "bin": false,
+   "purpose": "Customer job (\"where is my order\")."
+  },
+  {
+   "path": "services/laravel-admin/app/Models/WorkOrderEvent.php",
+   "size": 496,
+   "lines": 24,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/app/Providers/AppServiceProvider.php",
+   "size": 1130,
+   "lines": 36,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/artisan",
+   "size": 425,
+   "lines": 19,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/bootstrap/app.php",
+   "size": 1171,
+   "lines": 31,
+   "bin": false,
+   "purpose": "Route middleware alias: ->middleware('role:admin,staff')"
+  },
+  {
+   "path": "services/laravel-admin/bootstrap/providers.php",
+   "size": 89,
+   "lines": 8,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/composer.json",
+   "size": 2849,
+   "lines": 87,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/composer.lock",
+   "size": 310568,
+   "lines": 8405,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/config/app.php",
+   "size": 4302,
+   "lines": 127,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | Application Name |-------------------------------------------------------------------------- | | This value is the name of your application, which will "
+  },
+  {
+   "path": "services/laravel-admin/config/auth.php",
+   "size": 4040,
+   "lines": 118,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | Authentication Defaults |-------------------------------------------------------------------------- | | This option defines the default authentication \""
+  },
+  {
+   "path": "services/laravel-admin/config/cache.php",
+   "size": 3683,
+   "lines": 118,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | Default Cache Store |-------------------------------------------------------------------------- | | This option controls the default cache store that wi"
+  },
+  {
+   "path": "services/laravel-admin/config/database.php",
+   "size": 6982,
+   "lines": 185,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | Default Database Connection Name |-------------------------------------------------------------------------- | | Here you may specify which of the datab"
+  },
+  {
+   "path": "services/laravel-admin/config/filesystems.php",
+   "size": 2532,
+   "lines": 81,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | Default Filesystem Disk |-------------------------------------------------------------------------- | | Here you may specify the default filesystem disk"
+  },
+  {
+   "path": "services/laravel-admin/config/logging.php",
+   "size": 4340,
+   "lines": 133,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | Default Log Channel |-------------------------------------------------------------------------- | | This option defines the default log channel that is "
+  },
+  {
+   "path": "services/laravel-admin/config/mail.php",
+   "size": 3631,
+   "lines": 119,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | Default Mailer |-------------------------------------------------------------------------- | | This option controls the default mailer that is used to s"
+  },
+  {
+   "path": "services/laravel-admin/config/pslaser.php",
+   "size": 269,
+   "lines": 10,
+   "bin": false,
+   "purpose": "PS Laser specific configuration (read with config('pslaser.key'))."
+  },
+  {
+   "path": "services/laravel-admin/config/queue.php",
+   "size": 4199,
+   "lines": 130,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | Default Queue Connection Name |-------------------------------------------------------------------------- | | Laravel's queue supports a variety of back"
+  },
+  {
+   "path": "services/laravel-admin/config/services.php",
+   "size": 1039,
+   "lines": 39,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | Third Party Services |-------------------------------------------------------------------------- | | This file is for storing the credentials for third "
+  },
+  {
+   "path": "services/laravel-admin/config/session.php",
+   "size": 7848,
+   "lines": 218,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | Default Session Driver |-------------------------------------------------------------------------- | | This option determines the default session driver"
+  },
+  {
+   "path": "services/laravel-admin/database/factories/UserFactory.php",
+   "size": 1297,
+   "lines": 57,
+   "bin": false,
+   "purpose": "@extends Factory"
+  },
+  {
+   "path": "services/laravel-admin/database/migrations/0001_01_01_000000_create_auth_support_tables.php",
+   "size": 1497,
+   "lines": 43,
+   "bin": false,
+   "purpose": "| The `users` table is SHARED (created by services/db/schema.sql and used by the | PHP, Spring, Node and JSP services), so Laravel must never create or alter it."
+  },
+  {
+   "path": "services/laravel-admin/database/migrations/0001_01_01_000001_create_cache_table.php",
+   "size": 867,
+   "lines": 36,
+   "bin": false,
+   "purpose": "Run the migrations."
+  },
+  {
+   "path": "services/laravel-admin/database/migrations/0001_01_01_000002_create_jobs_table.php",
+   "size": 1812,
+   "lines": 58,
+   "bin": false,
+   "purpose": "Run the migrations."
+  },
+  {
+   "path": "services/laravel-admin/database/migrations/2026_10_13_000100_create_admin_audit_logs_table.php",
+   "size": 932,
+   "lines": 31,
+   "bin": false,
+   "purpose": "| A Laravel-OWNED table (not shared): records who changed what in the back office."
+  },
+  {
+   "path": "services/laravel-admin/database/seeders/DatabaseSeeder.php",
+   "size": 439,
+   "lines": 20,
+   "bin": false,
+   "purpose": "php artisan db:seed The shared catalogue/admin data comes from services/db/seed.sql; Laravel only adds clearly-fake demo enquiries/quotes so the admin screens have content."
+  },
+  {
+   "path": "services/laravel-admin/database/seeders/DemoEnquirySeeder.php",
+   "size": 2979,
+   "lines": 59,
+   "bin": false,
+   "purpose": "Idempotent demo data: rows are matched on a unique-ish key with firstOrCreate / updateOrCreate, so re-running never duplicates them."
+  },
+  {
+   "path": "services/laravel-admin/docker-entrypoint.sh",
+   "size": 367,
+   "lines": 10,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/package.json",
+   "size": 414,
+   "lines": 18,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/phpunit.xml",
+   "size": 1322,
+   "lines": 37,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/public/.htaccess",
+   "size": 740,
+   "lines": 26,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/public/css/admin.css",
+   "size": 4098,
+   "lines": 85,
+   "bin": false,
+   "purpose": "PS Laser Admin — brand layer on top of Bootstrap 5 (orange #EF7D00)."
+  },
+  {
+   "path": "services/laravel-admin/public/favicon.ico",
+   "size": 0,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/public/images/ps-laser-logo.png",
+   "size": 220787,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/public/index.php",
+   "size": 543,
+   "lines": 21,
+   "bin": false,
+   "purpose": "@var Application $app"
+  },
+  {
+   "path": "services/laravel-admin/public/robots.txt",
+   "size": 24,
+   "lines": 3,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/css/app.css",
+   "size": 390,
+   "lines": 12,
+   "bin": false,
+   "purpose": ".blade.php'; @source '../../storage/framework/views/.php'; @source '../"
+  },
+  {
+   "path": "services/laravel-admin/resources/js/app.js",
+   "size": 22,
+   "lines": 2,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/js/bootstrap.js",
+   "size": 127,
+   "lines": 5,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/auth/login.blade.php",
+   "size": 2343,
+   "lines": 52,
+   "bin": false,
+   "purpose": "hidden _token field; VerifyCsrfToken rejects the POST without it (419)"
+  },
+  {
+   "path": "services/laravel-admin/resources/views/components/field.blade.php",
+   "size": 1080,
+   "lines": 24,
+   "bin": false,
+   "purpose": "Reusable form field with label, old() value and validation error. <x-field name=\"name\" label=\"Machine name\" :value=\"$machine->name\" required /> <x-field name=\"specs\" type=\"textarea\" rows=\"4\" ... />"
+  },
+  {
+   "path": "services/laravel-admin/resources/views/components/stat-card.blade.php",
+   "size": 759,
+   "lines": 18,
+   "bin": false,
+   "purpose": "Usage: <x-stat-card label=\"New enquiries\" :value=\"5\" icon=\"inbox\" :href=\"route('enquiries.index')\" />"
+  },
+  {
+   "path": "services/laravel-admin/resources/views/components/status-badge.blade.php",
+   "size": 623,
+   "lines": 14,
+   "bin": false,
+   "purpose": "enquiries"
+  },
+  {
+   "path": "services/laravel-admin/resources/views/dashboard.blade.php",
+   "size": 5618,
+   "lines": 93,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/enquiries/index.blade.php",
+   "size": 3891,
+   "lines": 73,
+   "bin": false,
+   "purpose": "Status filter pills (GET query string, kept across pagination by withQueryString())"
+  },
+  {
+   "path": "services/laravel-admin/resources/views/enquiries/show.blade.php",
+   "size": 5013,
+   "lines": 90,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/layouts/app.blade.php",
+   "size": 1908,
+   "lines": 45,
+   "bin": false,
+   "purpose": "Confirm before any destructive form (delete buttons carry data-confirm)."
+  },
+  {
+   "path": "services/laravel-admin/resources/views/layouts/guest.blade.php",
+   "size": 716,
+   "lines": 18,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/machines/_form.blade.php",
+   "size": 1301,
+   "lines": 16,
+   "bin": false,
+   "purpose": "Shared by create + edit. $machine is a new or existing Machine model."
+  },
+  {
+   "path": "services/laravel-admin/resources/views/machines/create.blade.php",
+   "size": 484,
+   "lines": 16,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/machines/edit.blade.php",
+   "size": 754,
+   "lines": 21,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/machines/index.blade.php",
+   "size": 2084,
+   "lines": 42,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/machines/show.blade.php",
+   "size": 1852,
+   "lines": 37,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/partials/delete-form.blade.php",
+   "size": 491,
+   "lines": 11,
+   "bin": false,
+   "purpose": "@include('partials.delete-form', ['action' => route('machines.destroy', $machine), 'label' => 'Delete'])"
+  },
+  {
+   "path": "services/laravel-admin/resources/views/partials/flash.blade.php",
+   "size": 947,
+   "lines": 24,
+   "bin": false,
+   "purpose": "Flash messages: set with ->with('success', '...') and read from the session once."
+  },
+  {
+   "path": "services/laravel-admin/resources/views/partials/nav.blade.php",
+   "size": 2079,
+   "lines": 42,
+   "bin": false,
+   "purpose": "[route name, pattern for \"active\", label, icon]"
+  },
+  {
+   "path": "services/laravel-admin/resources/views/quotes/index.blade.php",
+   "size": 3371,
+   "lines": 56,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/rates/index.blade.php",
+   "size": 5514,
+   "lines": 90,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/services/_form.blade.php",
+   "size": 664,
+   "lines": 9,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/services/create.blade.php",
+   "size": 426,
+   "lines": 14,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/services/edit.blade.php",
+   "size": 472,
+   "lines": 15,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/services/index.blade.php",
+   "size": 1785,
+   "lines": 35,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/work-orders/_form.blade.php",
+   "size": 2128,
+   "lines": 31,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/work-orders/create.blade.php",
+   "size": 443,
+   "lines": 14,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/work-orders/edit.blade.php",
+   "size": 672,
+   "lines": 19,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/work-orders/index.blade.php",
+   "size": 2621,
+   "lines": 50,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/resources/views/work-orders/show.blade.php",
+   "size": 4535,
+   "lines": 83,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/routes/console.php",
+   "size": 210,
+   "lines": 9,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/routes/web.php",
+   "size": 2267,
+   "lines": 52,
+   "bin": false,
+   "purpose": "|-------------------------------------------------------------------------- | PS Laser Admin routes |-------------------------------------------------------------------------- | Every route here runs in the `web` middleware group "
+  },
+  {
+   "path": "services/laravel-admin/tests/Feature/AdminAccessTest.php",
+   "size": 4689,
+   "lines": 111,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/tests/RefreshPsLaserDatabase.php",
+   "size": 828,
+   "lines": 29,
+   "bin": false,
+   "purpose": "Tests run on SQLite :memory: (see phpunit.xml), never on the shared MySQL DB."
+  },
+  {
+   "path": "services/laravel-admin/tests/TestCase.php",
+   "size": 142,
+   "lines": 11,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/laravel-admin/tests/database/migrations/0000_00_00_000000_create_shared_tables_for_tests.php",
+   "size": 5520,
+   "lines": 138,
+   "bin": false,
+   "purpose": "| TEST-ONLY migration (loaded by tests/TestCase.php, never by `php artisan migrate`)."
+  },
+  {
+   "path": "services/laravel-admin/vite.config.js",
+   "size": 436,
+   "lines": 19,
+   "bin": false,
+   "purpose": ""
+  }
+ ],
+ "u2": [
+  {
+   "path": "services/react-portal/.env.example",
+   "size": 138,
+   "lines": 4,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/.oxlintrc.json",
+   "size": 231,
+   "lines": 9,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/README.md",
+   "size": 4693,
+   "lines": 75,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/index.html",
+   "size": 934,
+   "lines": 20,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/package-lock.json",
+   "size": 48380,
+   "lines": 1476,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/package.json",
+   "size": 737,
+   "lines": 30,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/public/img/favicon.png",
+   "size": 85504,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/public/img/machines/amada-pega-16t-cnc-turret-punch.jpg",
+   "size": 51419,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/public/img/machines/amada-vela-ii-32t-cnc-turret-punch.jpg",
+   "size": 56763,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/public/img/machines/genesis-1.5kw-fiber-laser-3x1.5m-wide.jpg",
+   "size": 114092,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/public/img/machines/genesis-1.5kw-fiber-laser-3x1.5m.jpg",
+   "size": 163534,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/public/img/machines/hsg-1.5kw-handheld-laser-welder.jpg",
+   "size": 43410,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/public/img/machines/hsg-3kw-fiber-laser-3x1.5m.jpg",
+   "size": 50403,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/public/img/machines/powder-coating-bg.jpg",
+   "size": 123116,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/public/img/machines/smart-bend-175t-cnc-press-brake-3m.jpg",
+   "size": 81721,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/public/img/ps-laser-logo.png",
+   "size": 220787,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/react-portal/src/components/ApiStatus.jsx",
+   "size": 991,
+   "lines": 31,
+   "bin": false,
+   "purpose": "Shows whether the Spring Boot and Node backends are reachable (useEffect + async fetch)."
+  },
+  {
+   "path": "services/react-portal/src/components/BreakdownTable.jsx",
+   "size": 2972,
+   "lines": 84,
+   "bin": false,
+   "purpose": "dynamic inline style: bar width proportional to the cost share"
+  },
+  {
+   "path": "services/react-portal/src/components/Card.jsx",
+   "size": 1075,
+   "lines": 31,
+   "bin": false,
+   "purpose": "COMPONENT COMPOSITION — a generic Card that knows nothing about PS Laser. Callers compose it with `children` (body) and named \"slots\" passed as JSX props"
+  },
+  {
+   "path": "services/react-portal/src/components/ClockBanner.jsx",
+   "size": 4788,
+   "lines": 108,
+   "bin": false,
+   "purpose": "COMPONENT LIFECYCLE — the same \"live clock\" written twice: ClockBanner -> CLASS component (constructor, setState, lifecycle methods, createRef, defaultProps)"
+  },
+  {
+   "path": "services/react-portal/src/components/ErrorBoundary.jsx",
+   "size": 1478,
+   "lines": 42,
+   "bin": false,
+   "purpose": "CLASS COMPONENT — error boundary. Only class components can catch render errors: getDerivedStateFromError (render phase, update state) + componentDidCatch (commit phase, log)."
+  },
+  {
+   "path": "services/react-portal/src/components/Layout.jsx",
+   "size": 5422,
+   "lines": 146,
+   "bin": false,
+   "purpose": "ROUTER — nested layout route. Header + footer stay mounted; the matched child route renders into <Outlet/>. NavLink gets an `isActive` flag for active styling."
+  },
+  {
+   "path": "services/react-portal/src/components/Layout.module.css",
+   "size": 2249,
+   "lines": 151,
+   "bin": false,
+   "purpose": "CSS MODULE for the app shell (header / nav / footer)."
+  },
+  {
+   "path": "services/react-portal/src/components/MachineCard.jsx",
+   "size": 2339,
+   "lines": 62,
+   "bin": false,
+   "purpose": "PROPS + MOUSE EVENTS + CSS MODULES + CONDITIONAL CLASSNAMES. Parent (Machines page) passes data down via props and an `onAdd` callback up."
+  },
+  {
+   "path": "services/react-portal/src/components/MachineCard.module.css",
+   "size": 1489,
+   "lines": 83,
+   "bin": false,
+   "purpose": "CSS MODULE — class names are hashed at build time (e.g."
+  },
+  {
+   "path": "services/react-portal/src/components/MaterialPicker.jsx",
+   "size": 1917,
+   "lines": 52,
+   "bin": false,
+   "purpose": "CHILD -> PARENT data flow. MaterialPicker owns no material state; the parent (EstimateForm) passes `value` down and receives the user's choice through the"
+  },
+  {
+   "path": "services/react-portal/src/components/OfflineBadge.jsx",
+   "size": 558,
+   "lines": 14,
+   "bin": false,
+   "purpose": "Shown wherever the UI is rendering OFFLINE DEMO DATA instead of a live API response."
+  },
+  {
+   "path": "services/react-portal/src/components/ProtectedRoute.jsx",
+   "size": 581,
+   "lines": 13,
+   "bin": false,
+   "purpose": "ROUTER — protected (guarded) route. A layout route with no path: if the user has no JWT we  to /login and remember where they wanted to go in location.state."
+  },
+  {
+   "path": "services/react-portal/src/components/RecentlyViewed.jsx",
+   "size": 1706,
+   "lines": 44,
+   "bin": false,
+   "purpose": "CLASSIC REDUX: a CLASS component wired to the store with the connect() higher-order component. mapStateToProps picks state -> props; mapDispatchToProps turns action creators into props."
+  },
+  {
+   "path": "services/react-portal/src/components/RouteError.jsx",
+   "size": 688,
+   "lines": 17,
+   "bin": false,
+   "purpose": "ROUTER — errorElement. Rendered when a loader throws (e.g. unknown machine slug -> 404)."
+  },
+  {
+   "path": "services/react-portal/src/components/TextField.jsx",
+   "size": 1380,
+   "lines": 40,
+   "bin": false,
+   "purpose": "REFS — forwardRef lets a PARENT hold a ref to the  rendered inside this child, e.g. EstimateForm focuses the first invalid field, Login focuses the email box on mount."
+  },
+  {
+   "path": "services/react-portal/src/components/ToastContainer.jsx",
+   "size": 1099,
+   "lines": 27,
+   "bin": false,
+   "purpose": "FLUX — View. Subscribes to the ToastStore 'change' event, copies the store's data into local state, and re-renders. User clicks call an action creator (never the store directly)."
+  },
+  {
+   "path": "services/react-portal/src/flux/Dispatcher.js",
+   "size": 4224,
+   "lines": 99,
+   "bin": false,
+   "purpose": "===================================================================================== FLUX — Dispatcher"
+  },
+  {
+   "path": "services/react-portal/src/flux/EventEmitter.js",
+   "size": 511,
+   "lines": 23,
+   "bin": false,
+   "purpose": "Minimal browser EventEmitter (Node's `events` module is not available in the browser). Flux stores extend this so views can subscribe to 'change'."
+  },
+  {
+   "path": "services/react-portal/src/flux/ToastActions.js",
+   "size": 1034,
+   "lines": 32,
+   "bin": false,
+   "purpose": "kind: 'success' | 'info' | 'warning' | 'error'"
+  },
+  {
+   "path": "services/react-portal/src/flux/ToastStore.js",
+   "size": 1359,
+   "lines": 48,
+   "bin": false,
+   "purpose": "FLUX — Store. Holds the list of visible toasts, registers with the Dispatcher, mutates its own private state for each action and emits 'change' to subscribed views."
+  },
+  {
+   "path": "services/react-portal/src/index.css",
+   "size": 13289,
+   "lines": 908,
+   "bin": false,
+   "purpose": "PLAIN GLOBAL CSS (imported once in main.jsx)."
+  },
+  {
+   "path": "services/react-portal/src/lib/api.js",
+   "size": 7077,
+   "lines": 204,
+   "bin": false,
+   "purpose": "Tiny fetch wrapper for the two backends in services/CONTRACT.md: Spring Boot http://localhost:8081 (auth, machines, services, materials, quotes, work orders)"
+  },
+  {
+   "path": "services/react-portal/src/lib/cartMessage.js",
+   "size": 675,
+   "lines": 19,
+   "bin": false,
+   "purpose": "Compose one WhatsApp message listing every cart line."
+  },
+  {
+   "path": "services/react-portal/src/lib/config.js",
+   "size": 1535,
+   "lines": 32,
+   "bin": false,
+   "purpose": "wa.me deep link with a pre-filled, URL-encoded message."
+  },
+  {
+   "path": "services/react-portal/src/lib/estimate.js",
+   "size": 1528,
+   "lines": 31,
+   "bin": false,
+   "purpose": "Offline copy of the shared estimate formula (services/CONTRACT.md, \"Price estimate formula\"). Only used when Spring Boot's POST /api/quotes/estimate is unreachable. Uses the SAMPLE rate card."
+  },
+  {
+   "path": "services/react-portal/src/lib/mockData.js",
+   "size": 6836,
+   "lines": 127,
+   "bin": false,
+   "purpose": "OFFLINE DEMO DATA. Used only when the Spring Boot (:8081) / Node (:4000) APIs are unreachable, so the portal"
+  },
+  {
+   "path": "services/react-portal/src/lib/normalize.js",
+   "size": 2027,
+   "lines": 66,
+   "bin": false,
+   "purpose": "The Spring/Node APIs are being built in parallel; these helpers accept both camelCase (Spring/Jackson) and snake_case (raw MySQL rows from Node) so the UI gets one shape."
+  },
+  {
+   "path": "services/react-portal/src/lib/propCheck.js",
+   "size": 1344,
+   "lines": 28,
+   "bin": false,
+   "purpose": "PropTypes in React 19. React 19 no longer runs `Component.propTypes` checks automatically (it silently ignores them),"
+  },
+  {
+   "path": "services/react-portal/src/lib/validateEstimate.js",
+   "size": 1675,
+   "lines": 23,
+   "bin": false,
+   "purpose": "Pure validation function (same rules as services/CONTRACT.md step 1)."
+  },
+  {
+   "path": "services/react-portal/src/main.jsx",
+   "size": 868,
+   "lines": 21,
+   "bin": false,
+   "purpose": "INTRODUCTION TO REACT — entry point. createRoot() attaches React to <div id=\"root\"> and render() draws the component tree."
+  },
+  {
+   "path": "services/react-portal/src/pages/Cart.jsx",
+   "size": 9094,
+   "lines": 186,
+   "bin": false,
+   "purpose": "Quote cart — Redux Toolkit hooks (useSelector / useDispatch), lists with keys, a controlled enquiry form plus an UNCONTROLLED file input read through a ref (file inputs are always"
+  },
+  {
+   "path": "services/react-portal/src/pages/Dashboard.jsx",
+   "size": 4457,
+   "lines": 103,
+   "bin": false,
+   "purpose": "JSX expression + conditional (ternary) rendering"
+  },
+  {
+   "path": "services/react-portal/src/pages/Estimate.jsx",
+   "size": 7719,
+   "lines": 185,
+   "bin": false,
+   "purpose": "FORMS — a controlled form (every input's value lives in React state), validation with per-field error messages, submit handling with preventDefault, child -> parent data via"
+  },
+  {
+   "path": "services/react-portal/src/pages/Login.jsx",
+   "size": 3462,
+   "lines": 85,
+   "bin": false,
+   "purpose": "UNCONTROLLED FORM with refs: the DOM keeps the input values; we read them through useRef only when the form is submitted. Also shows focus management (email box focused"
+  },
+  {
+   "path": "services/react-portal/src/pages/MachineDetail.jsx",
+   "size": 3309,
+   "lines": 76,
+   "bin": false,
+   "purpose": "ROUTER — dynamic segment /machines/:slug. Data comes from a route `loader` (runs before the page renders) and the slug is also read with useParams(). Unknown slug -> loader throws"
+  },
+  {
+   "path": "services/react-portal/src/pages/Machines.jsx",
+   "size": 4393,
+   "lines": 111,
+   "bin": false,
+   "purpose": "Machines catalogue — Redux state (useSelector/useDispatch), lists + keys, fragments with keys, controlled filter inputs, conditional rendering for loading/empty states."
+  },
+  {
+   "path": "services/react-portal/src/pages/MyQuotes.jsx",
+   "size": 3153,
+   "lines": 79,
+   "bin": false,
+   "purpose": "Protected page (wrapped by <ProtectedRoute/>): fetches the customer's quotes with the JWT."
+  },
+  {
+   "path": "services/react-portal/src/pages/NotFound.jsx",
+   "size": 602,
+   "lines": 20,
+   "bin": false,
+   "purpose": "ROUTER — catch-all `` route."
+  },
+  {
+   "path": "services/react-portal/src/pages/Register.jsx",
+   "size": 3570,
+   "lines": 77,
+   "bin": false,
+   "purpose": "CONTROLLED FORM with live validation (errors shown after a field is touched) and server-side field errors from Spring Boot merged into the same error map."
+  },
+  {
+   "path": "services/react-portal/src/pages/Track.jsx",
+   "size": 4371,
+   "lines": 101,
+   "bin": false,
+   "purpose": "Order tracking — lazy-loaded route (React Router `lazy`), keyboard events (Escape clears), list rendering of the status timeline with keys."
+  },
+  {
+   "path": "services/react-portal/src/router.jsx",
+   "size": 2076,
+   "lines": 50,
+   "bin": false,
+   "purpose": "REACT ROUTER (v7, data router). nested routes: every page renders inside <Layout/>'s <Outlet/>"
+  },
+  {
+   "path": "services/react-portal/src/store/authSlice.js",
+   "size": 3623,
+   "lines": 101,
+   "bin": false,
+   "purpose": "private mode: memory only"
+  },
+  {
+   "path": "services/react-portal/src/store/cartSlice.js",
+   "size": 1893,
+   "lines": 52,
+   "bin": false,
+   "purpose": "REDUX TOOLKIT — quote cart slice. createSlice generates action types + action creators from the reducer map, and lets us"
+  },
+  {
+   "path": "services/react-portal/src/store/catalogueSlice.js",
+   "size": 2159,
+   "lines": 61,
+   "bin": false,
+   "purpose": "REDUX TOOLKIT — catalogue slice with createAsyncThunk. Loads machines + services + materials from Spring Boot in parallel. Each list records"
+  },
+  {
+   "path": "services/react-portal/src/store/classic/recentlyViewed.js",
+   "size": 1803,
+   "lines": 40,
+   "bin": false,
+   "purpose": "===================================================================================== CLASSIC REDUX (pre-Toolkit) — \"recently viewed machines\""
+  },
+  {
+   "path": "services/react-portal/src/store/index.js",
+   "size": 1431,
+   "lines": 35,
+   "bin": false,
+   "purpose": "storage unavailable: cart still lives in Redux memory"
+  },
+  {
+   "path": "services/react-portal/vite.config.js",
+   "size": 391,
+   "lines": 11,
+   "bin": false,
+   "purpose": "Vite dev server for the PS Laser Customer Portal (CS3111 Unit II - React). Port 5173 is the one whitelisted in the Spring/Node CORS config (services/CONTRACT.md)."
+  }
+ ],
+ "u3": [
+  {
+   "path": "services/servlet-jsp/README.md",
+   "size": 4946,
+   "lines": 96,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/build.bat",
+   "size": 1686,
+   "lines": 40,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/build.sh",
+   "size": 1851,
+   "lines": 35,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/scripts/fetch-libs.sh",
+   "size": 919,
+   "lines": 27,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/dao/Db.java",
+   "size": 4614,
+   "lines": 100,
+   "bin": false,
+   "purpose": "DATABASES + SERVLETS - builds the JDBC connection pool once per web application."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/dao/RateDAO.java",
+   "size": 3497,
+   "lines": 88,
+   "bin": false,
+   "purpose": "DAO for materials, rates and settings - the same rate card PHP/Spring/Next use."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/dao/UserDAO.java",
+   "size": 2150,
+   "lines": 54,
+   "bin": false,
+   "purpose": "DAO for the shared users table (Laravel-compatible, bcrypt hashes)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/dao/WorkOrderDAO.java",
+   "size": 10631,
+   "lines": 239,
+   "bin": false,
+   "purpose": "DAO (data layer) for work_orders + work_order_events using plain JDBC."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/filter/AuthFilter.java",
+   "size": 2705,
+   "lines": 60,
+   "bin": false,
+   "purpose": "FILTER #3 - mapped to /staff/in web.xml."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/filter/EncodingFilter.java",
+   "size": 1150,
+   "lines": 36,
+   "bin": false,
+   "purpose": "FILTER #1 (declared first in web.xml, so it runs first) - forces UTF-8 for request parameters and responses, so names like \"Shinde\" or a rupee sign survive form posts."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/filter/RequestLogFilter.java",
+   "size": 1924,
+   "lines": 51,
+   "bin": false,
+   "purpose": "FILTER #2 - counts every request in the application-scope AtomicLong \"totalHits\" (thread-safe, see ConcurrencyServlet) and appends POST requests + slow requests to the file log (WEB-INF/logs/order-desk.log)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/listener/AppContextListener.java",
+   "size": 2276,
+   "lines": 50,
+   "bin": false,
+   "purpose": "LISTENER (JSP-related technologies: filters/listeners) - ServletContextListener."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/listener/SessionCounterListener.java",
+   "size": 1645,
+   "lines": 43,
+   "bin": false,
+   "purpose": "LISTENER - HttpSessionListener counting active sessions."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/model/EstimateRequest.java",
+   "size": 1696,
+   "lines": 42,
+   "bin": false,
+   "purpose": "MODEL - the estimate form inputs (CONTRACT \"Price estimate formula\" inputs)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/model/EstimateResult.java",
+   "size": 3528,
+   "lines": 74,
+   "bin": false,
+   "purpose": "MODEL - result of EstimateService; field names follow the CONTRACT estimate JSON."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/model/Material.java",
+   "size": 906,
+   "lines": 25,
+   "bin": false,
+   "purpose": "MODEL - row of materials (code, name, max thickness, density)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/model/Rate.java",
+   "size": 1504,
+   "lines": 34,
+   "bin": false,
+   "purpose": "MODEL - one band of the rates card (per material + thickness range)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/model/User.java",
+   "size": 873,
+   "lines": 26,
+   "bin": false,
+   "purpose": "MODEL - logged-in staff member, stored in the HttpSession under \"user\"."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/model/WorkOrder.java",
+   "size": 3648,
+   "lines": 81,
+   "bin": false,
+   "purpose": "MODEL (MVC) - a JavaBean for one row of the shared work_orders table."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/model/WorkOrderEvent.java",
+   "size": 1020,
+   "lines": 28,
+   "bin": false,
+   "purpose": "MODEL - JavaBean for one row of work_order_events (the status timeline)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/service/EstimateService.java",
+   "size": 5912,
+   "lines": 110,
+   "bin": false,
+   "purpose": "SERVICE (business logic, part of the MODEL in MVC) - the CONTRACT price estimate formula (services/CONTRACT.md \"Price estimate formula\"), identical to PHP/Spring/Next."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/tags/StatusBadgeTag.java",
+   "size": 1754,
+   "lines": 41,
+   "bin": false,
+   "purpose": "CUSTOM JSP TAG - &lt;ps:statusBadge status=\"cutting\"/&gt; renders a coloured Bootstrap badge with an icon-like dot for a production stage."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/util/AppLog.java",
+   "size": 2825,
+   "lines": 76,
+   "bin": false,
+   "purpose": "DATA STORAGE (file store) - a tiny append-only application log file."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/AboutServlet.java",
+   "size": 3357,
+   "lines": 68,
+   "bin": false,
+   "purpose": "DATA STORAGE overview - shows the four places this app keeps data: 1."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/ConcurrencyServlet.java",
+   "size": 5333,
+   "lines": 111,
+   "bin": false,
+   "purpose": "SERVLET CONCURRENCY."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/DispatchDemoServlet.java",
+   "size": 3859,
+   "lines": 65,
+   "bin": false,
+   "purpose": "OTHER SERVLET CAPABILITIES - request dispatching and error handling, one mode per link: ?mode=forward RequestDispatcher.forward(): server-side hand-over, URL in the browser stays /dispatch, the target (about) produces the whole re"
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/EstimateServlet.java",
+   "size": 5228,
+   "lines": 119,
+   "bin": false,
+   "purpose": "CONTROLLER - laser-cutting price estimate (CONTRACT formula, shared rates table)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/Flash.java",
+   "size": 1037,
+   "lines": 29,
+   "bin": false,
+   "purpose": "Post/Redirect/Get helper."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/HelloServlet.java",
+   "size": 5546,
+   "lines": 106,
+   "bin": false,
+   "purpose": "\"HELLO WORLD\" SERVLET + SERVLETS GENERATING DYNAMIC CONTENT."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/LifecycleServlet.java",
+   "size": 4211,
+   "lines": 91,
+   "bin": false,
+   "purpose": "SERVLET LIFE CYCLE demo."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/LoginServlet.java",
+   "size": 4996,
+   "lines": 109,
+   "bin": false,
+   "purpose": "SESSIONS + COOKIES - staff login."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/LogoutServlet.java",
+   "size": 1744,
+   "lines": 42,
+   "bin": false,
+   "purpose": "SESSIONS - logout."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/SessionDemoServlet.java",
+   "size": 2549,
+   "lines": 51,
+   "bin": false,
+   "purpose": "SESSION TRACKING + URL REWRITING demo (/session-demo)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/StaffNewOrderServlet.java",
+   "size": 5737,
+   "lines": 114,
+   "bin": false,
+   "purpose": "CONTROLLER - create a work order (FORM VALIDATION + PRG)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/StaffOrderServlet.java",
+   "size": 3781,
+   "lines": 85,
+   "bin": false,
+   "purpose": "CONTROLLER - one work order: details, timeline and the \"move to stage\" form."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/StaffOrdersServlet.java",
+   "size": 2283,
+   "lines": 54,
+   "bin": false,
+   "purpose": "CONTROLLER - staff work-order list (protected by AuthFilter, /staff/)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/java/com/pslaser/desk/web/TrackServlet.java",
+   "size": 4132,
+   "lines": 88,
+   "bin": false,
+   "purpose": "CONTROLLER (MVC) for customer order tracking."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/META-INF/context.xml",
+   "size": 1098,
+   "lines": 23,
+   "bin": false,
+   "purpose": "Tomcat context descriptor for /pslaser (copied to conf/Catalina/localhost/pslaser.xml on deploy). The app builds its own Tomcat JDBC pool in Db.java (driver jar in WEB-INF/lib), so nothing here is required. To use a CONTAINER-MANA"
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/lib/jbcrypt-0.4.jar",
+   "size": 17429,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/lib/jstl-1.2.jar",
+   "size": 414240,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/lib/mysql-connector-j-8.4.0.jar",
+   "size": 2533399,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/ps.tld",
+   "size": 1065,
+   "lines": 29,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/about.jsp",
+   "size": 3519,
+   "lines": 69,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/concurrency.jsp",
+   "size": 2593,
+   "lines": 35,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/error/403.jsp",
+   "size": 620,
+   "lines": 12,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/error/404.jsp",
+   "size": 988,
+   "lines": 15,
+   "bin": false,
+   "purpose": "404 error page, mapped in web.xml <error-page><error-code>404</error-code>."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/error/500.jsp",
+   "size": 1313,
+   "lines": 21,
+   "bin": false,
+   "purpose": "500 / uncaught exception page (web.xml error-code 500 and exception-type Throwable). isErrorPage=\"true\" gives this page the implicit \"exception\" object; the details go to the log, never to the customer."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/estimate.jsp",
+   "size": 7719,
+   "lines": 123,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/fragments/footer.jsp",
+   "size": 1252,
+   "lines": 24,
+   "bin": false,
+   "purpose": "Page footer, pulled in with the DYNAMIC include action <jsp:include page=\"...\"/> (a separate request-time call; it is compiled as its own servlet)."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/fragments/header-dyn.jsp",
+   "size": 414,
+   "lines": 7,
+   "bin": false,
+   "purpose": "Stand-alone header used by servlets that build their page with RequestDispatcher.include() (DispatchDemoServlet). It reuses the same markup through a static include."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/fragments/header.jspf",
+   "size": 3546,
+   "lines": 62,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/fragments/shop-clock.jsp",
+   "size": 785,
+   "lines": 14,
+   "bin": false,
+   "purpose": "Fragment used by DispatchDemoServlet via RequestDispatcher.include()."
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/lifecycle.jsp",
+   "size": 2156,
+   "lines": 37,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/login.jsp",
+   "size": 2858,
+   "lines": 47,
+   "bin": false,
+   "purpose": "c:url adds ;jsessionid=... to the action when the browser does not send cookies (URL rewriting)"
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/session-demo.jsp",
+   "size": 2222,
+   "lines": 39,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/staff/order-new.jsp",
+   "size": 4517,
+   "lines": 77,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/staff/order.jsp",
+   "size": 4000,
+   "lines": 71,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/staff/orders.jsp",
+   "size": 3554,
+   "lines": 72,
+   "bin": false,
+   "purpose": "GET form: several checkboxes share the name \"status\" -> request.getParameterValues(\"status\")"
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/views/track.jsp",
+   "size": 5837,
+   "lines": 106,
+   "bin": false,
+   "purpose": "VIEW (MVC) for TrackServlet. Scriptlet-free: uses jsp:useBean / jsp:getProperty -> the WorkOrder JavaBean placed in request scope by the controller EL ${...} -> bean properties, scopes, operators JSTL c:if / c:choose / c:forEach /"
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/WEB-INF/web.xml",
+   "size": 5082,
+   "lines": 136,
+   "bin": false,
+   "purpose": "PS Laser Order Desk - deployment descriptor (Servlet 3.1 / Tomcat 8.5, javax.namespace). Some components are declared here (Hello, Lifecycle, filters, context listener) and the rest use @WebServlet / @WebListener annotations, so b"
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/basics.jsp",
+   "size": 5519,
+   "lines": 92,
+   "bin": false,
+   "purpose": "BASIC JSP demo - the ONE page that deliberately uses scriptlets, to show classic JSP syntax. Every other page is scriptlet-free (EL + JSTL + custom tags), which is the recommended style. JSP elements shown here: <%@ page ... %>, <"
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/css/app.css",
+   "size": 5375,
+   "lines": 82,
+   "bin": false,
+   "purpose": "PS Laser Order Desk - brand layer on top of Bootstrap 4.6"
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/img/favicon.png",
+   "size": 85504,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/img/ps-laser-logo.png",
+   "size": 220787,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/servlet-jsp/src/main/webapp/index.jsp",
+   "size": 2815,
+   "lines": 55,
+   "bin": false,
+   "purpose": ""
+  }
+ ],
+ "u4": [
+  {
+   "path": "services/spring-api/.dockerignore",
+   "size": 44,
+   "lines": 7,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/.gitattributes",
+   "size": 38,
+   "lines": 3,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/.mvn/wrapper/maven-wrapper.properties",
+   "size": 168,
+   "lines": 4,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/Dockerfile",
+   "size": 1112,
+   "lines": 28,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/README.md",
+   "size": 7585,
+   "lines": 137,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/mvnw",
+   "size": 11790,
+   "lines": 296,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/mvnw.cmd",
+   "size": 8292,
+   "lines": 190,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/pom.xml",
+   "size": 4882,
+   "lines": 149,
+   "bin": false,
+   "purpose": "PS Laser Spring Boot API (CS3111 Unit IV). Build tool: Apache Maven via the Maven Wrapper (mvnw / mvnw.cmd) - no global Maven install needed. Generated from start.spring.io (wrapper + dependency list), then pinned to the latest Sp"
+  },
+  {
+   "path": "services/spring-api/postman/PSLaser-localhost.postman_environment.json",
+   "size": 1090,
+   "lines": 55,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/postman/PSLaser.postman_collection.json",
+   "size": 38738,
+   "lines": 1284,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/SpringApiApplication.java",
+   "size": 884,
+   "lines": 24,
+   "bin": false,
+   "purpose": "Entry point of the PS Laser REST API."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/activity/ActivityLog.java",
+   "size": 1293,
+   "lines": 45,
+   "bin": false,
+   "purpose": "NoSQL side of the project: a schema-less MongoDB document (collection activity_log) for audit events - logins, estimates, saved quotes, work-order status changes."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/activity/ActivityLogRepository.java",
+   "size": 485,
+   "lines": 14,
+   "bin": false,
+   "purpose": "Spring Data MongoDB repository - same derived-query style as JPA, different store."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/activity/ActivityService.java",
+   "size": 1727,
+   "lines": 50,
+   "bin": false,
+   "purpose": "Writes/reads the MongoDB activity log."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/config/AsyncConfig.java",
+   "size": 868,
+   "lines": 28,
+   "bin": false,
+   "purpose": "Enables @Async so application-event listeners (activity log, WebSocket push) run on a background thread pool and never slow down the HTTP request."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/config/MongoConfig.java",
+   "size": 754,
+   "lines": 22,
+   "bin": false,
+   "purpose": "Short MongoDB timeouts so that, when no MongoDB is reachable, activity-log writes fail fast (and are only logged as warnings) instead of blocking for the 30 s driver default."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/config/PsLaserProperties.java",
+   "size": 1045,
+   "lines": 30,
+   "bin": false,
+   "purpose": "Type-safe binding of every pslaser."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/config/StartupLogger.java",
+   "size": 1495,
+   "lines": 43,
+   "bin": false,
+   "purpose": "CommandLineRunner: runs once after the context starts - prints a short readiness summary."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/config/WebSocketConfig.java",
+   "size": 1542,
+   "lines": 40,
+   "bin": false,
+   "purpose": "Messaging: STOMP over WebSocket with Spring's in-memory simple broker."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/Enquiry.java",
+   "size": 1214,
+   "lines": 41,
+   "bin": false,
+   "purpose": "Read-only view of enquiries (written by the Node/PHP/Next enquiry forms)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/Machine.java",
+   "size": 983,
+   "lines": 36,
+   "bin": false,
+   "purpose": "Read-only view of the machines table (edited by the Laravel admin)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/Material.java",
+   "size": 1030,
+   "lines": 39,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/Quote.java",
+   "size": 3605,
+   "lines": 82,
+   "bin": false,
+   "purpose": "A saved (indicative) quote in the shared quotes table."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/Rate.java",
+   "size": 1841,
+   "lines": 54,
+   "bin": false,
+   "purpose": "One row of the estimator rate card (SAMPLE prices while settings.rates_are_sample = '1')."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/ServiceOffering.java",
+   "size": 827,
+   "lines": 30,
+   "bin": false,
+   "purpose": "Read-only view of the services table (named ServiceOffering to avoid clashing with @Service)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/Setting.java",
+   "size": 676,
+   "lines": 31,
+   "bin": false,
+   "purpose": "Key/value row of the settings table."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/User.java",
+   "size": 1693,
+   "lines": 53,
+   "bin": false,
+   "purpose": "JPA entity over the shared, Laravel-compatible users table (bcrypt $2y$ passwords)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/WorkOrder.java",
+   "size": 3214,
+   "lines": 80,
+   "bin": false,
+   "purpose": "Customer job in work_orders; one-to-many with WorkOrderEvent (status history)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/WorkOrderEvent.java",
+   "size": 1494,
+   "lines": 58,
+   "bin": false,
+   "purpose": "One status-history row in work_order_events."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/domain/WorkOrderStatus.java",
+   "size": 751,
+   "lines": 25,
+   "bin": false,
+   "purpose": "Shop-floor stages of a job; values match the MySQL ENUM on work_orders.status."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/dto/ApiError.java",
+   "size": 470,
+   "lines": 14,
+   "bin": false,
+   "purpose": "CONTRACT error body: { \"status\", \"error\", \"message\", \"fieldErrors\"?: {field: msg} }."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/dto/AuthDtos.java",
+   "size": 1059,
+   "lines": 35,
+   "bin": false,
+   "purpose": "Request/response records for /api/auth/and /api/me (DTOs keep the password hash out of JSON)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/dto/CatalogueDtos.java",
+   "size": 1428,
+   "lines": 41,
+   "bin": false,
+   "purpose": "specs is the TEXT column split into one entry per line."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/dto/EnquiryDto.java",
+   "size": 525,
+   "lines": 14,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/dto/EstimateRequest.java",
+   "size": 1358,
+   "lines": 39,
+   "bin": false,
+   "purpose": "Estimate inputs (CONTRACT \"Price estimate formula\")."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/dto/EstimateResponse.java",
+   "size": 579,
+   "lines": 23,
+   "bin": false,
+   "purpose": "Exact JSON shape required by services/CONTRACT.md."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/dto/QuoteDtos.java",
+   "size": 2586,
+   "lines": 58,
+   "bin": false,
+   "purpose": "POST /api/quotes body = estimate inputs + customer details."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/dto/WorkOrderDtos.java",
+   "size": 2730,
+   "lines": 70,
+   "bin": false,
+   "purpose": "Public tracking view: phone masked to the last 4 digits."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/event/ActivityEventListener.java",
+   "size": 3737,
+   "lines": 100,
+   "bin": false,
+   "purpose": "Messaging consumers."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/event/DomainEvents.java",
+   "size": 1023,
+   "lines": 33,
+   "bin": false,
+   "purpose": "Application events (in-process messaging)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/monitoring/RateCardHealthIndicator.java",
+   "size": 1526,
+   "lines": 45,
+   "bin": false,
+   "purpose": "Custom Actuator health check shown as \"rateCard\" under /actuator/health."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/repository/EnquiryRepository.java",
+   "size": 362,
+   "lines": 13,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/repository/MachineRepository.java",
+   "size": 410,
+   "lines": 15,
+   "bin": false,
+   "purpose": "derived query: SELECT ..."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/repository/MaterialRepository.java",
+   "size": 364,
+   "lines": 14,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/repository/QuoteRepository.java",
+   "size": 701,
+   "lines": 18,
+   "bin": false,
+   "purpose": "highest quote number issued today, e.g."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/repository/RateRepository.java",
+   "size": 855,
+   "lines": 25,
+   "bin": false,
+   "purpose": "Custom JPQL query (contract step 2): the rate-card row whose thickness band contains the requested thickness - thickness BETWEEN thickness_from_mm AND thickness_to_mm."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/repository/ServiceOfferingRepository.java",
+   "size": 316,
+   "lines": 11,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/repository/SettingRepository.java",
+   "size": 215,
+   "lines": 8,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/repository/UserRepository.java",
+   "size": 435,
+   "lines": 14,
+   "bin": false,
+   "purpose": "Spring Data JPA repository: the implementation is generated at runtime from the method names."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/repository/WorkOrderRepository.java",
+   "size": 1050,
+   "lines": 29,
+   "bin": false,
+   "purpose": "derived query + entity graph so the status history is fetched in the same SELECT"
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/security/AuthUser.java",
+   "size": 181,
+   "lines": 6,
+   "bin": false,
+   "purpose": "The authenticated principal rebuilt from JWT claims (no DB hit per request)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/security/JwtAuthFilter.java",
+   "size": 1699,
+   "lines": 44,
+   "bin": false,
+   "purpose": "Stateless authentication: reads Authorization: Bearer , verifies it and puts an Authentication with authority ROLE_ into the SecurityContext for this request only."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/security/JwtService.java",
+   "size": 1848,
+   "lines": 59,
+   "bin": false,
+   "purpose": "Issues and verifies HS256 JWTs exactly as CONTRACT.md specifies: sub = user id, email, role, exp = now + 8 h."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/security/SecurityConfig.java",
+   "size": 5278,
+   "lines": 111,
+   "bin": false,
+   "purpose": "Spring Security configuration."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/service/AuthService.java",
+   "size": 2971,
+   "lines": 76,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/service/CatalogueService.java",
+   "size": 1610,
+   "lines": 46,
+   "bin": false,
+   "purpose": "Service layer between the catalogue controller and the JPA repositories."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/service/EnquiryService.java",
+   "size": 753,
+   "lines": 26,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/service/EstimateService.java",
+   "size": 5384,
+   "lines": 114,
+   "bin": false,
+   "purpose": "Laser-cutting price estimate - the CONTRACT formula, identical in PHP, Spring, JSP and Next."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/service/QuoteService.java",
+   "size": 3265,
+   "lines": 88,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/service/WorkOrderService.java",
+   "size": 5568,
+   "lines": 136,
+   "bin": false,
+   "purpose": "Work-order use cases."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/web/AdminController.java",
+   "size": 1431,
+   "lines": 40,
+   "bin": false,
+   "purpose": "Enquiries from MySQL (SQL)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/web/AdminWorkOrderController.java",
+   "size": 2388,
+   "lines": 64,
+   "bin": false,
+   "purpose": "Staff/admin work-order desk."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/web/ApiException.java",
+   "size": 1044,
+   "lines": 39,
+   "bin": false,
+   "purpose": "Business exception carrying an HTTP status; turned into the CONTRACT error JSON by GlobalExceptionHandler."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/web/AuthController.java",
+   "size": 1246,
+   "lines": 38,
+   "bin": false,
+   "purpose": "POST /api/auth/login {email,password} -> {token, user:{id,name,email,role}}"
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/web/CatalogueController.java",
+   "size": 1227,
+   "lines": 44,
+   "bin": false,
+   "purpose": "Public catalogue: machines, services, materials (read from MySQL via JPA)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/web/GlobalExceptionHandler.java",
+   "size": 3991,
+   "lines": 88,
+   "bin": false,
+   "purpose": "One place that converts every exception into the CONTRACT error format { \"status\", \"error\", \"message\", \"fieldErrors\"? }."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/web/MeController.java",
+   "size": 1076,
+   "lines": 37,
+   "bin": false,
+   "purpose": "Endpoints for any logged-in user (JWT required)."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/web/QuoteController.java",
+   "size": 1386,
+   "lines": 42,
+   "bin": false,
+   "purpose": "Indicative estimate, not saved."
+  },
+  {
+   "path": "services/spring-api/src/main/java/in/pslaser/api/web/TrackingController.java",
+   "size": 774,
+   "lines": 24,
+   "bin": false,
+   "purpose": "GET /api/work-orders/track?orderNo=PSL-DEMO-001&amp;phone=9000000001 -> order + events"
+  },
+  {
+   "path": "services/spring-api/src/main/resources/application-dev.yml",
+   "size": 584,
+   "lines": 17,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/resources/application-mongo-embedded.yml",
+   "size": 370,
+   "lines": 13,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/resources/application-prod.yml",
+   "size": 428,
+   "lines": 21,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/main/resources/application.yml",
+   "size": 2722,
+   "lines": 95,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/test/java/in/pslaser/api/integration/AuthFlowIntegrationTest.java",
+   "size": 8834,
+   "lines": 193,
+   "bin": false,
+   "purpose": "Full-stack integration test: real Spring context, real security filter chain, real JPA against an in-memory H2 database (MySQL mode, test profile)."
+  },
+  {
+   "path": "services/spring-api/src/test/java/in/pslaser/api/service/EstimateServiceTest.java",
+   "size": 6973,
+   "lines": 151,
+   "bin": false,
+   "purpose": "Pure unit test (JUnit 5 + Mockito): no Spring context, no database."
+  },
+  {
+   "path": "services/spring-api/src/test/java/in/pslaser/api/web/QuoteControllerWebMvcTest.java",
+   "size": 3903,
+   "lines": 83,
+   "bin": false,
+   "purpose": "Web-layer slice test: only QuoteController + GlobalExceptionHandler + Jackson + validation are loaded; the service is a Mockito mock."
+  },
+  {
+   "path": "services/spring-api/src/test/resources/application-test.yml",
+   "size": 733,
+   "lines": 32,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/test/resources/data-h2.sql",
+   "size": 1309,
+   "lines": 17,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/spring-api/src/test/resources/schema-h2.sql",
+   "size": 5039,
+   "lines": 125,
+   "bin": false,
+   "purpose": ""
+  }
+ ],
+ "u6": [
+  {
+   "path": "services/node-api/.dockerignore",
+   "size": 36,
+   "lines": 6,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/node-api/.env.example",
+   "size": 657,
+   "lines": 24,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/node-api/Dockerfile",
+   "size": 467,
+   "lines": 14,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/node-api/README.md",
+   "size": 4660,
+   "lines": 83,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/node-api/package-lock.json",
+   "size": 54362,
+   "lines": 1529,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/node-api/package.json",
+   "size": 914,
+   "lines": 41,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/node-api/public/docs.css",
+   "size": 2429,
+   "lines": 49,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/node-api/public/docs.js",
+   "size": 758,
+   "lines": 20,
+   "bin": false,
+   "purpose": "catalogue optional on this page"
+  },
+  {
+   "path": "services/node-api/public/favicon.png",
+   "size": 85504,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/node-api/public/index.html",
+   "size": 4818,
+   "lines": 94,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/node-api/public/logo.png",
+   "size": 220787,
+   "lines": 0,
+   "bin": true,
+   "purpose": ""
+  },
+  {
+   "path": "services/node-api/scripts/lint.js",
+   "size": 1320,
+   "lines": 33,
+   "bin": false,
+   "purpose": "Zero-dependency \"lint\": syntax-checks every JS file with `node --check` and flags leftover debugger statements. (Swap for ESLint via `npx eslint .` if wanted.)"
+  },
+  {
+   "path": "services/node-api/src/app.js",
+   "size": 1961,
+   "lines": 43,
+   "bin": false,
+   "purpose": "Express application factory: builds the middleware chain + routers. Kept separate from server.js (which calls listen) so tests can import the"
+  },
+  {
+   "path": "services/node-api/src/config/file-rules.cjs",
+   "size": 1534,
+   "lines": 36,
+   "bin": false,
+   "purpose": "Allowed drawing types: extension -> accepted MIME types (browsers/curl vary for CAD files)."
+  },
+  {
+   "path": "services/node-api/src/config/index.js",
+   "size": 2133,
+   "lines": 52,
+   "bin": false,
+   "purpose": "Central configuration (ES module). Reads process.env (optionally filled from a .env file by dotenv) and exposes typed, defaulted settings to the app."
+  },
+  {
+   "path": "services/node-api/src/db/pool.js",
+   "size": 1580,
+   "lines": 58,
+   "bin": false,
+   "purpose": "Cheap connectivity check used by GET /api/health."
+  },
+  {
+   "path": "services/node-api/src/events/enquiry-events.js",
+   "size": 1188,
+   "lines": 32,
+   "bin": false,
+   "purpose": "events built-in: an application-wide EventEmitter. POST /api/enquiries emits 'enquiry:created'; independent listeners react to it"
+  },
+  {
+   "path": "services/node-api/src/middleware/auth.js",
+   "size": 1534,
+   "lines": 36,
+   "bin": false,
+   "purpose": "authenticate + role check as one middleware array for staff/admin routes."
+  },
+  {
+   "path": "services/node-api/src/middleware/cors.js",
+   "size": 637,
+   "lines": 16,
+   "bin": false,
+   "purpose": "CORS exactly as services/CONTRACT.md: only the five local front-end origins."
+  },
+  {
+   "path": "services/node-api/src/middleware/error-handler.js",
+   "size": 1624,
+   "lines": 47,
+   "bin": false,
+   "purpose": "404 + centralized error handler. Every error leaves the API in the same JSON shape as the Spring API: { status, error, message, fieldErrors?, requestId }."
+  },
+  {
+   "path": "services/node-api/src/middleware/rate-limit.js",
+   "size": 661,
+   "lines": 22,
+   "bin": false,
+   "purpose": "Rate limit for the public enquiry form (spam / abuse protection)."
+  },
+  {
+   "path": "services/node-api/src/middleware/request-id.js",
+   "size": 458,
+   "lines": 13,
+   "bin": false,
+   "purpose": "Gives every request an id (crypto.randomUUID) - echoed in X-Request-Id and in error bodies/logs so a customer complaint can be matched to a log line."
+  },
+  {
+   "path": "services/node-api/src/middleware/request-logger.js",
+   "size": 899,
+   "lines": 27,
+   "bin": false,
+   "purpose": "Own access logger (instead of morgan): measures each request with process.hrtime.bigint() and appends one JSON line to storage/logs/requests.log"
+  },
+  {
+   "path": "services/node-api/src/middleware/upload.js",
+   "size": 2549,
+   "lines": 62,
+   "bin": false,
+   "purpose": "Drawing upload with multer (multipart/form-data). Files land in storage/uploads (NOT under public/, so never served statically) with random"
+  },
+  {
+   "path": "services/node-api/src/middleware/validate.js",
+   "size": 831,
+   "lines": 23,
+   "bin": false,
+   "purpose": "Validation middleware factory using zod schemas. Parsed (coerced, trimmed) values are stored on req.valid; failures become 400 with fieldErrors."
+  },
+  {
+   "path": "services/node-api/src/raw-server.js",
+   "size": 2382,
+   "lines": 52,
+   "bin": false,
+   "purpose": "\"Creating a web server\" WITHOUT Express - only Node's built-in http module. Run: npm run start:raw -> http://localhost:4001"
+  },
+  {
+   "path": "services/node-api/src/routes/catalogue.js",
+   "size": 519,
+   "lines": 17,
+   "bin": false,
+   "purpose": "GET /api/catalogue - machines + services from MySQL (60 s in-memory cache)."
+  },
+  {
+   "path": "services/node-api/src/routes/enquiries.js",
+   "size": 3234,
+   "lines": 82,
+   "bin": false,
+   "purpose": "Router factory so the app (and tests) can inject the rate limiter."
+  },
+  {
+   "path": "services/node-api/src/routes/health.js",
+   "size": 985,
+   "lines": 32,
+   "bin": false,
+   "purpose": "GET /api/health - liveness + DB ping + a few `os`/`process` facts."
+  },
+  {
+   "path": "services/node-api/src/routes/logs.js",
+   "size": 1247,
+   "lines": 32,
+   "bin": false,
+   "purpose": "GET /api/logs/requests (admin) - streams the request log with fs.createReadStream. ?bytes=8192 tail: only the last N bytes (default 16 KB, max 1 MB)"
+  },
+  {
+   "path": "services/node-api/src/schemas/enquiry-schemas.js",
+   "size": 1919,
+   "lines": 39,
+   "bin": false,
+   "purpose": "Request validation schemas (zod). Shared by the routes and the tests."
+  },
+  {
+   "path": "services/node-api/src/server.js",
+   "size": 1680,
+   "lines": 47,
+   "bin": false,
+   "purpose": "Entry point: `npm start` -> node src/server.js Starts the Express app on PORT (4000) and shuts down gracefully."
+  },
+  {
+   "path": "services/node-api/src/services/catalogue-service.js",
+   "size": 1754,
+   "lines": 53,
+   "bin": false,
+   "purpose": "Returns { data, hit } - hit=true when served from memory."
+  },
+  {
+   "path": "services/node-api/src/services/enquiry-service.js",
+   "size": 4055,
+   "lines": 100,
+   "bin": false,
+   "purpose": "Inserts the enquiry and (optionally) its drawing row in ONE transaction: either both rows exist or neither does."
+  },
+  {
+   "path": "services/node-api/src/utils/async-handler.js",
+   "size": 336,
+   "lines": 6,
+   "bin": false,
+   "purpose": "Wraps an async route handler so a rejected promise is passed to next(err) and reaches the centralized error handler. (Express 5 also does this by"
+  },
+  {
+   "path": "services/node-api/src/utils/file-logger.js",
+   "size": 1258,
+   "lines": 33,
+   "bin": false,
+   "purpose": "File-system logging with writable streams (fs.createWriteStream, append mode). One stream per log file stays open for the life of the process; closeLogs()"
+  },
+  {
+   "path": "services/node-api/src/utils/http-error.js",
+   "size": 302,
+   "lines": 10,
+   "bin": false,
+   "purpose": "A small Error subclass carrying an HTTP status (+ optional per-field messages)."
+  },
+  {
+   "path": "services/node-api/src/utils/ids.js",
+   "size": 470,
+   "lines": 11,
+   "bin": false,
+   "purpose": "e.g."
+  },
+  {
+   "path": "services/node-api/src/utils/whatsapp.js",
+   "size": 886,
+   "lines": 18,
+   "bin": false,
+   "purpose": "Builds the WhatsApp-first follow-up link (services/CONTRACT.md -> WhatsApp)."
+  },
+  {
+   "path": "services/node-api/test/api.test.js",
+   "size": 12909,
+   "lines": 287,
+   "bin": false,
+   "purpose": "Integration tests: node:test runner + supertest against the real MySQL `pslaser` DB. Every row/file created here is deleted in after()."
+  },
+  {
+   "path": "services/node-api/test/units.test.js",
+   "size": 2091,
+   "lines": 50,
+   "bin": false,
+   "purpose": "Unit tests for pure helpers (no DB, no HTTP)."
+  }
+ ],
+ "u5": [
+  {
+   "path": "src/features/dashboard/dashboard-board.tsx",
+   "size": 5918,
+   "lines": 140,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "src/features/dashboard/index.ts",
+   "size": 200,
+   "lines": 5,
+   "bin": false,
+   "purpose": "Feature barrel for the staff dashboard."
+  },
+  {
+   "path": "src/features/dashboard/login-form.tsx",
+   "size": 2544,
+   "lines": 55,
+   "bin": false,
+   "purpose": "Staff login."
+  },
+  {
+   "path": "src/features/dashboard/with-auth.tsx",
+   "size": 1231,
+   "lines": 27,
+   "bin": false,
+   "purpose": "Props the wrapped component receives in addition to its own."
+  },
+  {
+   "path": "src/features/quote/actions.ts",
+   "size": 3739,
+   "lines": 90,
+   "bin": false,
+   "purpose": "Server Action used with React 19 useActionState: posts the enquiry to the Node/Express API (CONTRACT: POST :4000/api/enquiries)."
+  },
+  {
+   "path": "src/features/quote/enquiry-panel.tsx",
+   "size": 6267,
+   "lines": 124,
+   "bin": false,
+   "purpose": "Enquiry form built on React 19 primitives: - useActionState: runs the Server Action, gives us the returned state + `isPending`."
+  },
+  {
+   "path": "src/features/quote/estimate-summary.tsx",
+   "size": 3318,
+   "lines": 96,
+   "bin": false,
+   "purpose": "Pure presenter: no hooks, no fetching — receives everything via props."
+  },
+  {
+   "path": "src/features/quote/estimator.tsx",
+   "size": 4178,
+   "lines": 143,
+   "bin": false,
+   "purpose": "Compound component:  owns nothing visual; it shares form state through a typed context so children (<Estimator.Number>, <Estimator.Material>, <Estimator.Toggle>) can be composed in any layout without prop drilling."
+  },
+  {
+   "path": "src/features/quote/index.ts",
+   "size": 398,
+   "lines": 7,
+   "bin": false,
+   "purpose": "Feature barrel: pages import the quote feature's public surface from \"@/features/quote\"."
+  },
+  {
+   "path": "src/features/quote/machine-finder.tsx",
+   "size": 3478,
+   "lines": 92,
+   "bin": false,
+   "purpose": "Memoised card: typing in the search box doesn't re-render cards whose props are equal."
+  },
+  {
+   "path": "src/features/quote/materials-chart.tsx",
+   "size": 2220,
+   "lines": 52,
+   "bin": false,
+   "purpose": "SVG bar chart: the same part priced in every material (sample rates)."
+  },
+  {
+   "path": "src/features/quote/parts-list.tsx",
+   "size": 4119,
+   "lines": 106,
+   "bin": false,
+   "purpose": "React.memo row: scrolling re-renders the list, but unchanged rows are skipped."
+  },
+  {
+   "path": "src/features/quote/quote-calculator.tsx",
+   "size": 11200,
+   "lines": 230,
+   "bin": false,
+   "purpose": "Code splitting: - next/dynamic with ssr:false for the canvas preview (browser-only API, own chunk); - React.lazy for the SVG chart, fetched only when the user opens \"Compare materials\"."
+  },
+  {
+   "path": "src/features/quote/quote-cart.tsx",
+   "size": 3149,
+   "lines": 76,
+   "bin": false,
+   "purpose": "Saved estimates (Zustand + persist)."
+  },
+  {
+   "path": "src/features/quote/quote-reducer.ts",
+   "size": 3437,
+   "lines": 85,
+   "bin": false,
+   "purpose": "Quote form state machine for useReducer."
+  },
+  {
+   "path": "src/features/quote/sheet-preview.tsx",
+   "size": 3103,
+   "lines": 80,
+   "bin": false,
+   "purpose": "Canvas nesting preview of one 3000 x 1500 mm sheet."
+  },
+  {
+   "path": "src/features/track/index.ts",
+   "size": 204,
+   "lines": 5,
+   "bin": false,
+   "purpose": "Feature barrel for order tracking."
+  },
+  {
+   "path": "src/features/track/order-timeline.tsx",
+   "size": 2721,
+   "lines": 80,
+   "bin": false,
+   "purpose": "Server-rendered presenter: zero client JS."
+  },
+  {
+   "path": "src/features/track/track-form.tsx",
+   "size": 1404,
+   "lines": 28,
+   "bin": false,
+   "purpose": "Plain GET form, server-rendered with uncontrolled inputs (defaultValue)."
+  },
+  {
+   "path": "src/features/track/track-result.tsx",
+   "size": 2078,
+   "lines": 56,
+   "bin": false,
+   "purpose": "Async Server Component: fetches on the server at request time (`cache: \"no-store\"` in trackOrder), streams into the page through the parent  boundary."
+  },
+  {
+   "path": "src/hooks/use-controllable-state.ts",
+   "size": 747,
+   "lines": 30,
+   "bin": false,
+   "purpose": "Controlled vs uncontrolled in one hook: if the parent passes `value` the component is controlled (parent owns state); otherwise it keeps its own state seeded by `defaultValue`."
+  },
+  {
+   "path": "src/hooks/use-debounced-value.ts",
+   "size": 494,
+   "lines": 14,
+   "bin": false,
+   "purpose": "Returns `value` only after it has stopped changing for `delayMs` (generic over any T)."
+  },
+  {
+   "path": "src/hooks/use-estimate.ts",
+   "size": 2482,
+   "lines": 52,
+   "bin": false,
+   "purpose": "Fetches an estimate whenever `input` changes (pass a debounced value)."
+  },
+  {
+   "path": "src/hooks/use-live-work-orders.ts",
+   "size": 2440,
+   "lines": 66,
+   "bin": false,
+   "purpose": "Work orders for the staff dashboard: - initial load + cache via useQuery (SWR-style, retries with backoff); - live updates from Spring's STOMP topic /topic/work-orders — a pushed order is upserted straight into the cache (no refet"
+  },
+  {
+   "path": "src/hooks/use-local-storage.ts",
+   "size": 1838,
+   "lines": 70,
+   "bin": false,
+   "purpose": "Typed localStorage state synced across components and tabs (useSyncExternalStore)."
+  },
+  {
+   "path": "src/hooks/use-media-query.ts",
+   "size": 795,
+   "lines": 26,
+   "bin": false,
+   "purpose": "Subscribes to a CSS media query through useSyncExternalStore: tear-free during concurrent rendering, and `getServerSnapshot` gives a deterministic value for SSR/hydration."
+  },
+  {
+   "path": "src/hooks/use-query.ts",
+   "size": 2254,
+   "lines": 52,
+   "bin": false,
+   "purpose": "Typed context: one cache per app; a module default keeps hooks usable without a provider."
+  },
+  {
+   "path": "src/store/quote-store.ts",
+   "size": 3127,
+   "lines": 86,
+   "bin": false,
+   "purpose": "Quote cart shared across pages (/quote, /track, header), persisted to localStorage."
+  },
+  {
+   "path": "src/lib/api/browser.ts",
+   "size": 962,
+   "lines": 22,
+   "bin": false,
+   "purpose": "Browser-side calls."
+  },
+  {
+   "path": "src/lib/api/client.ts",
+   "size": 3298,
+   "lines": 90,
+   "bin": false,
+   "purpose": "Typed fetch client."
+  },
+  {
+   "path": "src/lib/api/config.ts",
+   "size": 916,
+   "lines": 16,
+   "bin": false,
+   "purpose": "API base URLs (CONTRACT ports)."
+  },
+  {
+   "path": "src/lib/api/estimate.ts",
+   "size": 5204,
+   "lines": 102,
+   "bin": false,
+   "purpose": "CONTRACT price-estimate formula in TypeScript (identical to PHP / Spring / JSP)."
+  },
+  {
+   "path": "src/lib/api/fallback.ts",
+   "size": 3491,
+   "lines": 97,
+   "bin": false,
+   "purpose": "Typed offline fallback, mirroring services/db/seed.sql (SAMPLE rate card, is_sample = 1) and the material limits in src/lib/pslaser/data.ts."
+  },
+  {
+   "path": "src/lib/api/index.ts",
+   "size": 645,
+   "lines": 12,
+   "bin": false,
+   "purpose": "Barrel for the isomorphic API layer (safe in Client and Server Components)."
+  },
+  {
+   "path": "src/lib/api/query-cache.ts",
+   "size": 5370,
+   "lines": 140,
+   "bin": false,
+   "purpose": "Minimal SWR / TanStack-Query-style cache (no dependency), chosen so every moving part is visible for the syllabus: keyed cache, request de-duplication, stale-while-revalidate, retries with exponential backoff, invalidation, and an"
+  },
+  {
+   "path": "src/lib/api/schemas.ts",
+   "size": 4433,
+   "lines": 143,
+   "bin": false,
+   "purpose": "Runtime schemas for every API response we consume."
+  },
+  {
+   "path": "src/lib/api/session.ts",
+   "size": 2113,
+   "lines": 55,
+   "bin": false,
+   "purpose": "Server-only session helpers."
+  },
+  {
+   "path": "src/lib/api/spring.ts",
+   "size": 4062,
+   "lines": 93,
+   "bin": false,
+   "purpose": "Server-side data access to the Spring Boot API (CONTRACT, base :8081)."
+  },
+  {
+   "path": "src/lib/api/stomp.ts",
+   "size": 1912,
+   "lines": 68,
+   "bin": false,
+   "purpose": "Minimal STOMP 1.2 client over a native WebSocket (enough for SUBSCRIBE to a Spring simple-broker topic such as /topic/work-orders)."
+  },
+  {
+   "path": "src/lib/api/types.ts",
+   "size": 7152,
+   "lines": 213,
+   "bin": false,
+   "purpose": "Shared, strict DTO types for the PS Laser APIs (services/CONTRACT.md)."
+  },
+  {
+   "path": "src/lib/api/validate.ts",
+   "size": 4585,
+   "lines": 119,
+   "bin": false,
+   "purpose": "Tiny hand-written runtime validator (zod-style, zero dependencies)."
+  },
+  {
+   "path": "src/components/advanced/advanced.css",
+   "size": 10471,
+   "lines": 169,
+   "bin": false,
+   "purpose": "Unit V advanced-React pages (/quote, /track, /dashboard)."
+  },
+  {
+   "path": "src/components/advanced/async-view.tsx",
+   "size": 1233,
+   "lines": 39,
+   "bin": false,
+   "purpose": "Render-props component: the caller decides how each state looks, AsyncView decides WHICH one to show."
+  },
+  {
+   "path": "src/components/advanced/dev-profiler.tsx",
+   "size": 726,
+   "lines": 19,
+   "bin": false,
+   "purpose": "React Profiler API wrapper; a plain passthrough in production builds."
+  },
+  {
+   "path": "src/components/advanced/error-boundary.tsx",
+   "size": 1064,
+   "lines": 35,
+   "bin": false,
+   "purpose": "Render-prop fallback receives the error and a reset callback."
+  },
+  {
+   "path": "src/components/advanced/index.ts",
+   "size": 403,
+   "lines": 9,
+   "bin": false,
+   "purpose": "Barrel for reusable advanced-pattern components (Unit V)."
+  },
+  {
+   "path": "src/components/advanced/offline-note.tsx",
+   "size": 1061,
+   "lines": 30,
+   "bin": false,
+   "purpose": "Visible note whenever data came from the typed offline fallback instead of the live API."
+  },
+  {
+   "path": "src/components/advanced/panel.tsx",
+   "size": 805,
+   "lines": 19,
+   "bin": false,
+   "purpose": "Polymorphic component: `as` chooses the rendered element and the props are typed for THAT element (<Panel as=\"a\" href=\"...\"> accepts href; <Panel as=\"section\"> does not)."
+  },
+  {
+   "path": "src/components/advanced/portal-modal.tsx",
+   "size": 2348,
+   "lines": 69,
+   "bin": false,
+   "purpose": "Modal rendered through a portal into document.body, so it escapes parent overflow / stacking contexts while staying in the React tree (context + events still bubble)."
+  },
+  {
+   "path": "src/components/advanced/quantity-stepper.tsx",
+   "size": 1836,
+   "lines": 62,
+   "bin": false,
+   "purpose": "Works both ways: - controlled: <QuantityStepper value={q} onChange={setQ} /> (parent owns state) - uncontrolled: <QuantityStepper name=\"quantity\" defaultValue={10} /> (inside a , read later through FormData — no React state in the"
+  },
+  {
+   "path": "src/components/advanced/virtual-list.tsx",
+   "size": 2029,
+   "lines": 67,
+   "bin": false,
+   "purpose": "Own list virtualisation (windowing): only rows inside the viewport (+ overscan) are mounted, so a 10 000-row parts list renders ~25 DOM rows."
+  },
+  {
+   "path": "src/app/(classic)/quote/page.tsx",
+   "size": 2275,
+   "lines": 64,
+   "bin": false,
+   "purpose": "SSG + ISR: no request-time APIs here, so the page is prerendered at build time."
+  },
+  {
+   "path": "src/app/(classic)/track/error.tsx",
+   "size": 1148,
+   "lines": 28,
+   "bin": false,
+   "purpose": "Route error boundary (must be a Client Component)."
+  },
+  {
+   "path": "src/app/(classic)/track/loading.tsx",
+   "size": 396,
+   "lines": 15,
+   "bin": false,
+   "purpose": "Route-level streaming fallback shown instantly while the server renders /track."
+  },
+  {
+   "path": "src/app/(classic)/track/page.tsx",
+   "size": 2058,
+   "lines": 54,
+   "bin": false,
+   "purpose": "SSR: reading `searchParams` makes this route dynamic (rendered per request)."
+  },
+  {
+   "path": "src/app/(classic)/dashboard/page.tsx",
+   "size": 1486,
+   "lines": 47,
+   "bin": false,
+   "purpose": "HOC: renders the board only for a verified staff/admin JWT cookie, else the login form."
+  },
+  {
+   "path": "src/app/api/auth/login/route.ts",
+   "size": 1859,
+   "lines": 41,
+   "bin": false,
+   "purpose": "Login BFF: forwards credentials to Spring POST /api/auth/login and stores the returned JWT in an httpOnly, SameSite=Lax cookie."
+  },
+  {
+   "path": "src/app/api/auth/logout/route.ts",
+   "size": 304,
+   "lines": 10,
+   "bin": false,
+   "purpose": "Clears the httpOnly JWT cookie."
+  },
+  {
+   "path": "src/app/api/estimate/route.ts",
+   "size": 1271,
+   "lines": 31,
+   "bin": false,
+   "purpose": "BFF proxy: browser -> Next.js -> Spring POST /api/quotes/estimate."
+  },
+  {
+   "path": "src/app/api/work-orders/route.ts",
+   "size": 999,
+   "lines": 22,
+   "bin": false,
+   "purpose": "Authenticated BFF: reads the httpOnly cookie server-side and calls Spring GET /api/admin/work-orders with `Authorization: Bearer `."
+  },
+  {
+   "path": "next.config.ts",
+   "size": 165,
+   "lines": 9,
+   "bin": false,
+   "purpose": "config options here"
+  },
+  {
+   "path": "package.json",
+   "size": 1722,
+   "lines": 66,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "tsconfig.json",
+   "size": 704,
+   "lines": 35,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "eslint.config.mjs",
+   "size": 605,
+   "lines": 22,
+   "bin": false,
+   "purpose": "Override default ignores of eslint-config-next."
+  },
+  {
+   "path": "scripts/test-estimate.mjs",
+   "size": 1338,
+   "lines": 29,
+   "bin": false,
+   "purpose": "Contract test for the estimator (shared rounding rule). Usage: node scripts/test-estimate.mjs [baseUrl] Hits the Next.js BFF /api/estimate (Spring when up, otherwise the TS offline formula)."
+  },
+  {
+   "path": "src/app/layout.tsx",
+   "size": 1063,
+   "lines": 31,
+   "bin": false,
+   "purpose": "Minimal root layout."
+  },
+  {
+   "path": "src/app/(classic)/layout.tsx",
+   "size": 1572,
+   "lines": 40,
+   "bin": false,
+   "purpose": "Classic PS Laser site (Bootstrap 4 + kakadelaser.css, orange)."
+  }
+ ],
+ "shared": [
+  {
+   "path": "services/CONTRACT.md",
+   "size": 6527,
+   "lines": 89,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/db/generate-seed.ts",
+   "size": 3427,
+   "lines": 59,
+   "bin": false,
+   "purpose": "Generates services/db/seed.sql from the website's single source of truth (src/lib/pslaser/data.ts). Run: npx tsx services/db/generate-seed.ts <admin-bcrypt-hash>"
+  },
+  {
+   "path": "services/db/schema.sql",
+   "size": 6868,
+   "lines": 155,
+   "bin": false,
+   "purpose": ""
+  },
+  {
+   "path": "services/db/seed.sql",
+   "size": 5828,
+   "lines": 72,
+   "bin": false,
+   "purpose": ""
+  }
+ ]
+}
