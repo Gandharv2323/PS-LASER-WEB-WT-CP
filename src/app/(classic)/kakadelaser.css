@@ -635,7 +635,7 @@ h1, h2, h3, h4, h5, h6 {
 	height: 536px;
 }
 
-.hero-caption h7 {
+.hero-caption .hero-caption-title {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 3px;
@@ -7073,7 +7073,7 @@ html:has(.ps-home) {
   object-fit: cover;
   background: #111;
 }
-.ps-home .hero-caption h7 {
+.ps-home .hero-caption .hero-caption-title {
   background: rgba(0, 0, 0, 0.45);
   padding: 6px 14px;
   border-radius: 2px;

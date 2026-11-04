@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GENERAL_QUOTE_MESSAGE, company, whatsapp } from "@/lib/pslaser/data";
 
 const G = "/sites/pslaser/gallery";
@@ -117,7 +117,7 @@ function HeroCarousel() {
               <img id={s.id} className="ps-slide d-block w-100" src={s.image} alt={s.caption} />
             )}
             <div className="carousel-caption hero-caption">
-              {createElement("h7", null, s.caption)}
+              <span className="hero-caption-title">{s.caption}</span>
             </div>
           </div>
         ))}

@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // Separate stacks (PHP/Laravel, Java, Vite React, Node) with their own tooling.
     "services/**",
     "docs/**",
+    // Earlier Vite + React project kept for history; not part of the Next.js app.
+    "legacy-vite-react/**",
   ]),
 ]);
 
