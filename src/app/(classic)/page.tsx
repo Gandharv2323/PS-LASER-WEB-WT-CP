@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/sites/kakadelaser/hero";
+import { MobileQuickTiles } from "@/components/sites/kakadelaser/mobile-app";
 import { ProcessCarousel } from "@/components/sites/kakadelaser/process-carousel";
 import {
   GENERAL_QUOTE_MESSAGE,
@@ -83,6 +84,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <MobileQuickTiles />
 
       {/* Equipment strip (PS Laser has no published client list, so these are machine brands) */}
       <section id="clients" className="clients section-bg">

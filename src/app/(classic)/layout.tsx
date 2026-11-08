@@ -3,10 +3,12 @@ import "boxicons/css/boxicons.min.css";
 import "aos/dist/aos.css";
 import "owl.carousel/dist/assets/owl.carousel.min.css";
 import "./kakadelaser.css";
+import "./mobile-app.css";
 
 import type { Metadata } from "next";
 import { AosInit } from "@/components/sites/kakadelaser/aos-init";
 import { SiteFooter } from "@/components/sites/kakadelaser/site-footer";
+import { MobileTabBar } from "@/components/sites/kakadelaser/mobile-app";
 import { FloatingButtons, SiteHeader } from "@/components/sites/kakadelaser/site-header";
 
 export const metadata: Metadata = {
@@ -34,6 +36,7 @@ export default function ClassicLayout({ children }: Readonly<{ children: React.R
       <main id="main">{children}</main>
       <SiteFooter />
       <FloatingButtons />
+      <MobileTabBar />
     </div>
   );
 }
