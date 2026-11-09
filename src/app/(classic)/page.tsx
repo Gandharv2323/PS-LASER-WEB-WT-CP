@@ -20,9 +20,10 @@ import {
 import { routes, serviceHref } from "@/lib/site/nav";
 
 export const metadata: Metadata = {
-  title: { absolute: "PS Laser | Precision Sheet Metal & CNC Laser Cutting in Pune" },
+  title: { absolute: "PS Laser | CNC Laser Cutting & Sheet Metal Fabrication in Bhor, Pune" },
   description:
-    "PS Laser, Velu (Bhor), Pune: custom precision engineering and sheet metal work built to your drawing. Fiber laser cutting, CNC bending, Amada turret punching, laser welding, fabrication and powder coating.",
+    "PS Laser offers precision CNC fiber laser cutting, sheet metal fabrication, CNC bending, laser welding and powder coating at Velu, Bhor, Pune. Send your drawing for a quote.",
+  alternates: { canonical: "/" },
 };
 
 const EXT = { target: "_blank", rel: "noopener noreferrer" } as const;

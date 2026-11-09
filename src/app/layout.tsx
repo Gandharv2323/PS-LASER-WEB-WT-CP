@@ -7,12 +7,13 @@ import type { Metadata, Viewport } from "next";
  *  - src/app/(legacy)/layout.tsx  → /advanced (Bootstrap-era CSS)
  */
 export const metadata: Metadata = {
+  metadataBase: new URL("https://pslaser.online"),
   title: {
-    default: "PS Laser | Precision Sheet Metal & CNC Laser Cutting, Pune",
+    default: "PS Laser | CNC Laser Cutting & Sheet Metal Fabrication in Bhor, Pune",
     template: "%s | PS Laser",
   },
   description:
-    "PS Laser is a sheet metal job shop at Velu, Bhor, Pune: CNC fiber laser cutting, CNC bending, turret punching, laser welding, fabrication and powder coating.",
+    "PS Laser offers precision CNC fiber laser cutting, sheet metal fabrication, CNC bending, laser welding and powder coating at Velu, Bhor, Pune. Send your drawing for a quote.",
   applicationName: "PS Laser",
   icons: { icon: "/sites/pslaser/logo/favicon.png" },
 };

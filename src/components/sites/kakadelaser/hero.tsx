@@ -156,11 +156,11 @@ function HeroText({ mobile }: { mobile: boolean }) {
       <h1>
         {mobile ? (
           <>
-            Precision Sheet Metal, <span>Built to Your Drawing</span>
+            Laser Cutting &amp; Sheet Metal in Bhor, Pune, <span>Built to Your Drawing</span>
           </>
         ) : (
           <>
-            Custom Precision Engineering &amp; Sheet Metal Solutions,{" "}
+            CNC Laser Cutting &amp; Sheet Metal Fabrication in Bhor, Pune,{" "}
             <span>Built to Your Drawing</span>
           </>
         )}
