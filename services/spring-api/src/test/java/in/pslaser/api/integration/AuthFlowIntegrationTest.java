@@ -84,11 +84,11 @@ class AuthFlowIntegrationTest {
 	@Test
 	void adminEndpointsNeedAValidAdminToken() throws Exception {
 		// 1. no token -> 401 in CONTRACT error format
-		mvc.perform(get("/api/admin/work-orders"))
+		mvc.perform(get("/api/admin/enquiries"))
 				.andExpect(status().isUnauthorized())
 				.andExpect(jsonPath("$.status").value(401))
 				.andExpect(jsonPath("$.error").value("Unauthorized"));
-		mvc.perform(get("/api/admin/work-orders").header("Authorization", "Bearer not.a.jwt"))
+		mvc.perform(get("/api/admin/enquiries").header("Authorization", "Bearer not.a.jwt"))
 				.andExpect(status().isUnauthorized());
 
 		// 2. wrong password -> 401, right password -> token
@@ -102,26 +102,14 @@ class AuthFlowIntegrationTest {
 		assertThat(claims.role()).isEqualTo("admin");
 
 		// 3. with token -> 200
-		mvc.perform(get("/api/admin/work-orders").header("Authorization", "Bearer " + token))
-				.andExpect(status().isOk())
-				.andExpect(jsonPath("$[?(@.orderNo == 'PSL-DEMO-001')]").exists());
+		mvc.perform(get("/api/admin/enquiries").header("Authorization", "Bearer " + token))
+				.andExpect(status().isOk());
 		mvc.perform(get("/api/me").header("Authorization", "Bearer " + token))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.email").value(ADMIN_EMAIL))
 				.andExpect(jsonPath("$.password").doesNotExist());
 
-		// 4. @Transactional status change inserts a work_order_events row
-		Integer before = jdbc.queryForObject("select count(*) from work_order_events where work_order_id = 1", Integer.class);
-		mvc.perform(post("/api/admin/work-orders/1/events").header("Authorization", "Bearer " + token)
-				.contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"welding\",\"note\":\"IT test\"}"))
-				.andExpect(status().isCreated())
-				.andExpect(jsonPath("$.status").value("welding"));
-		Integer after = jdbc.queryForObject("select count(*) from work_order_events where work_order_id = 1", Integer.class);
-		assertThat(after).isEqualTo(before + 1);
-		assertThat(jdbc.queryForObject("select status from work_orders where id = 1", String.class)).isEqualTo("welding");
-
-		// 5. the async listener wrote STATUS_CHANGED + LOGIN activity documents (MongoDB repo is a mock here)
-		verify(activityRepository, timeout(3000)).save(argThat(a -> "STATUS_CHANGED".equals(a.getType())));
+		// 4. the async listener wrote a LOGIN activity document (MongoDB repo is a mock here)
 		verify(activityRepository, timeout(3000)).save(argThat(a -> "LOGIN".equals(a.getType())));
 	}
 
@@ -148,17 +136,6 @@ class AuthFlowIntegrationTest {
 	}
 
 	@Test
-	void publicTrackingChecksThePhone() throws Exception {
-		mvc.perform(get("/api/work-orders/track").param("orderNo", "PSL-DEMO-001").param("phone", "9000000001"))
-				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.orderNo").value("PSL-DEMO-001"))
-				.andExpect(jsonPath("$.customerPhone").value("******0001"))
-				.andExpect(jsonPath("$.events.length()").isNumber());
-		mvc.perform(get("/api/work-orders/track").param("orderNo", "PSL-DEMO-001").param("phone", "9999999999"))
-				.andExpect(status().isNotFound());
-	}
-
-	@Test
 	void savedQuoteGetsAQuoteNumber() throws Exception {
 		mvc.perform(post("/api/quotes").contentType(MediaType.APPLICATION_JSON).content("""
 				{"materialCode":"MS","thicknessMm":2,"lengthMm":500,"widthMm":400,"cutLengthMm":1800,
@@ -171,10 +148,10 @@ class AuthFlowIntegrationTest {
 
 	@Test
 	void corsPreflightAllowsContractOrigin() throws Exception {
-		mvc.perform(options("/api/machines").header("Origin", "http://localhost:5173")
+		mvc.perform(options("/api/machines").header("Origin", "http://localhost:3001")
 				.header("Access-Control-Request-Method", "GET"))
 				.andExpect(status().isOk())
-				.andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"));
+				.andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:3001"));
 		mvc.perform(options("/api/machines").header("Origin", "http://evil.example")
 				.header("Access-Control-Request-Method", "GET"))
 				.andExpect(status().isForbidden());

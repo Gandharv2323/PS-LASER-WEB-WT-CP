@@ -53,10 +53,8 @@ public class SecurityConfig {
 				.requestMatchers("/error").permitAll()
 				.requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
 				.requestMatchers("/actuator/**").hasRole("ADMIN")
-				.requestMatchers("/ws/**", "/ws-sockjs/**").permitAll()
 				.requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register").permitAll()
-				.requestMatchers(HttpMethod.GET, "/api/machines", "/api/machines/*", "/api/services", "/api/materials",
-						"/api/work-orders/track").permitAll()
+				.requestMatchers(HttpMethod.GET, "/api/machines", "/api/machines/*", "/api/services", "/api/materials").permitAll()
 				.requestMatchers(HttpMethod.POST, "/api/quotes/estimate", "/api/quotes").permitAll()
 				.requestMatchers("/api/admin/**").hasAnyRole("ADMIN", "STAFF")
 				.requestMatchers("/api/me", "/api/me/**").authenticated()

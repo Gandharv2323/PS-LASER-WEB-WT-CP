@@ -3,7 +3,7 @@
  * and the material limits in src/lib/pslaser/data.ts. Used only when Spring is unreachable.
  */
 import { materials as siteMaterials } from "@/lib/pslaser/data";
-import type { Material, MaterialCode, RateRow, RateSettings, TrackedOrder } from "./types";
+import type { Material, MaterialCode, RateRow, RateSettings } from "./types";
 
 const DENSITY: Readonly<Record<MaterialCode, number>> = { MS: 7.85, SS: 8.0, AL: 2.7, BR: 8.5, CU: 8.96 };
 const CODE_BY_NAME: Readonly<Record<string, MaterialCode>> = {
@@ -48,49 +48,3 @@ export const FALLBACK_SETTINGS: RateSettings = {
   ratesAreSample: true,
 };
 
-/** Demo orders from seed.sql so /track can be demonstrated with the API offline. */
-export function demoOrder(orderNo: string, phone: string): TrackedOrder | null {
-  const due = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
-  const orders: (TrackedOrder & { phone: string })[] = [
-    {
-      id: 1,
-      orderNo: "PSL-DEMO-001",
-      phone: "9000000001",
-      customerName: "Demo Customer A",
-      description: "MS 2 mm panel brackets, bent + powder coated",
-      machineSlug: "hsg-3kw-fiber-laser",
-      quantity: 120,
-      status: "bending",
-      dueDate: due(5),
-      updatedAt: null,
-      events: [
-        { status: "received", note: "Drawing received on WhatsApp", createdAt: null },
-        { status: "cutting", note: "Cut on 3 kW fiber laser", createdAt: null },
-        { status: "bending", note: "On 175 T press brake", createdAt: null },
-      ],
-    },
-    {
-      id: 2,
-      orderNo: "PSL-DEMO-002",
-      phone: "9000000002",
-      customerName: "Demo Customer B",
-      description: "SS 1.5 mm perforated grill (turret punched)",
-      machineSlug: "amada-vela-ii-32t-turret-punch",
-      quantity: 40,
-      status: "inspection",
-      dueDate: due(2),
-      updatedAt: null,
-      events: [
-        { status: "received", note: "DXF approved", createdAt: null },
-        { status: "cutting", note: "Punched on Amada 32 T", createdAt: null },
-        { status: "inspection", note: "Dimensional check", createdAt: null },
-      ],
-    },
-  ];
-  const digits = phone.replace(/\D/g, "").slice(-10);
-  const hit = orders.find((o) => o.orderNo.toUpperCase() === orderNo.trim().toUpperCase() && o.phone === digits);
-  if (!hit) return null;
-  const { phone: _phone, ...order } = hit;
-  void _phone;
-  return order;
-}

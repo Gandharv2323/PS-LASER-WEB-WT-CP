@@ -3,7 +3,7 @@ import { blogPosts } from "@/components/sites/pslaser-pages/content";
 
 const BASE = "https://pslaser.online";
 
-/** Public pages only (dashboard and API stay out; see public/robots.txt). */
+/** Public pages only (the API stays out; see public/robots.txt). */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { path: "", priority: 1 },

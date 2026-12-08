@@ -6,8 +6,7 @@
  * Why Zustand (not Redux Toolkit): the cart is small client state with a handful of
  * actions; Zustand gives a typed store, selector subscriptions (components re-render only
  * when their slice changes) and `persist` middleware in ~1 kB, without providers or
- * boilerplate. Server data (estimates, work orders) is NOT kept here — that lives in the
- * query cache (src/lib/api/query-cache.ts). Redux/RTK is used in services/react-portal.
+ * boilerplate. Server data (estimates) is NOT kept here.
  *
  * Why not Context: a Context value change re-renders every consumer; Zustand's
  * useSyncExternalStore-based selectors re-render only components whose selected slice

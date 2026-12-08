@@ -1,5 +1,5 @@
 /**
- * CONTRACT price-estimate formula in TypeScript (identical to PHP / Spring / JSP).
+ * CONTRACT price-estimate formula in TypeScript (identical to PHP / Spring).
  * Pure functions: shared by the BFF route handler fallback and the client offline path.
  */
 import { FALLBACK_MATERIALS, FALLBACK_RATES, FALLBACK_SETTINGS } from "./fallback";
@@ -65,7 +65,7 @@ export function computeEstimate(
     bending: round2(input.bends * settings.bendRateInr),
     coating: round2(input.powderCoat ? areaM2 * 2 * settings.powderCoatRatePerSqm : 0),
   };
-  // Shared rounding rule (PHP / Spring / JSP / Next): each line rounded, perPart = sum of
+  // Shared rounding rule (PHP / Spring / Next): each line rounded, perPart = sum of
   // rounded lines. Reference: MS 2 mm, 500x300, cut 1600, 4 pierces, 2 bends, coat, qty 10
   // -> perPart 248.63, subtotal 2486.30, GST 447.53, total 2933.83.
   const perPart = round2(breakdown.material + breakdown.cutting + breakdown.piercing + breakdown.bending + breakdown.coating);

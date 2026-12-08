@@ -68,7 +68,7 @@
   }
   .ps-home .ps-m-shortcuts {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
   .ps-home .ps-m-shortcuts a {
@@ -236,5 +236,16 @@
   /* steps: 2 × 2 */
   .ps-home .production-ramp .step {
     margin-bottom: 14px;
+  }
+}
+
+/* Phone tap targets: card buttons and estimate preset chips were under 32 px tall. */
+@media (max-width: 767.98px) {
+  .ps-home .ps-card-actions .btn,
+  .ps-home .ps-adv-chip-btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }

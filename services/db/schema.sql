@@ -87,7 +87,7 @@ CREATE TABLE enquiries (
   service_slug  VARCHAR(80)  NULL,
   machine_slug  VARCHAR(80)  NULL,
   message       TEXT         NOT NULL,
-  source        ENUM('next','react','php','laravel','jsp','spring','node') NOT NULL DEFAULT 'next',
+  source        ENUM('next','php','spring','node') NOT NULL DEFAULT 'next',
   status        ENUM('new','contacted','quoted','won','lost') NOT NULL DEFAULT 'new',
   created_at    TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at    TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -128,27 +128,3 @@ CREATE TABLE quotes (
   CONSTRAINT fk_quotes_material FOREIGN KEY (material_code) REFERENCES materials(code)
 ) ENGINE=InnoDB;
 
--- Customer job tracking ("where is my order"). Named work_orders so it does not
--- clash with Laravel's own `jobs` queue table.
-CREATE TABLE work_orders (
-  id             BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  order_no       VARCHAR(30)  NOT NULL UNIQUE,
-  customer_name  VARCHAR(120) NOT NULL,
-  customer_phone VARCHAR(20)  NOT NULL,
-  description    VARCHAR(255) NOT NULL,
-  machine_slug   VARCHAR(80)  NULL,
-  quantity       INT NOT NULL DEFAULT 1,
-  status         ENUM('received','cutting','bending','welding','coating','inspection','dispatched') NOT NULL DEFAULT 'received',
-  due_date       DATE NULL,
-  created_at     TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at     TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
-
-CREATE TABLE work_order_events (
-  id            BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  work_order_id BIGINT UNSIGNED NOT NULL,
-  status        VARCHAR(20) NOT NULL,
-  note          VARCHAR(255) NULL,
-  created_at    TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_events_order FOREIGN KEY (work_order_id) REFERENCES work_orders(id) ON DELETE CASCADE
-) ENGINE=InnoDB;

@@ -33,7 +33,7 @@ export default async function QuotePage() {
             <h3>
               Instant <span>Estimate</span>
             </h3>
-            <p className="ps-section-lead">Built from the same formula as our back office. Rates are SAMPLE values for demonstration only.</p>
+            <p className="ps-section-lead">Built from the same formula as our estimate server. Rates are SAMPLE values for demonstration only.</p>
           </div>
           <QuoteCalculator materials={materials} materialsSource={source} />
         </div>

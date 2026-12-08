@@ -1,7 +1,7 @@
 // Request validation schemas (zod). Shared by the routes and the tests.
 import { z } from 'zod';
 
-export const ENQUIRY_SOURCES = ['next', 'react', 'php', 'laravel', 'jsp', 'spring', 'node'];
+export const ENQUIRY_SOURCES = ['next', 'php', 'spring', 'node'];
 export const ENQUIRY_STATUSES = ['new', 'contacted', 'quoted', 'won', 'lost'];
 
 // Multipart fields arrive as strings, and HTML forms send "" for empty inputs:

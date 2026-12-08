@@ -15,7 +15,6 @@ import { routes } from "@/lib/site/nav";
 const SHORTCUTS = [
   { label: "Get Quote", icon: "bxl-whatsapp", href: whatsapp(GENERAL_QUOTE_MESSAGE), external: true },
   { label: "Estimate", icon: "bx-calculator", href: "/quote", external: false },
-  { label: "Track", icon: "bx-package", href: "/track", external: false },
   { label: "Call", icon: "bxs-phone", href: `tel:${contacts[0].tel}`, external: true },
 ] as const;
 
@@ -70,7 +69,6 @@ const TABS = [
   { label: "Home", icon: "bx-home-alt-2", href: routes.home },
   { label: "Services", icon: "bx-category", href: routes.engineering },
   { label: "Estimate", icon: "bx-calculator", href: "/quote" },
-  { label: "Track", icon: "bx-package", href: "/track" },
   { label: "Contact", icon: "bx-phone", href: routes.contact },
 ] as const;
 

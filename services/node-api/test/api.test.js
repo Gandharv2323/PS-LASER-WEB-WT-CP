@@ -83,8 +83,8 @@ describe('health + static', () => {
 
 describe('CORS', () => {
   test('allowed origin gets Access-Control-Allow-Origin', async () => {
-    const res = await request(app).get('/api/health').set('Origin', 'http://localhost:5173').expect(200);
-    assert.equal(res.headers['access-control-allow-origin'], 'http://localhost:5173');
+    const res = await request(app).get('/api/health').set('Origin', 'http://localhost:3001').expect(200);
+    assert.equal(res.headers['access-control-allow-origin'], 'http://localhost:3001');
   });
 
   test('unknown origin gets no CORS header', async () => {
@@ -130,10 +130,10 @@ describe('POST /api/enquiries', () => {
   });
 
   test('allowed body.source is stored', async () => {
-    const res = await request(app).post('/api/enquiries').send({ ...validEnquiry, source: 'react' }).expect(201);
+    const res = await request(app).post('/api/enquiries').send({ ...validEnquiry, source: 'php' }).expect(201);
     createdIds.push(res.body.id);
     const [[row]] = await pool.execute('SELECT source FROM enquiries WHERE id = ?', [res.body.id]);
-    assert.equal(row.source, 'react');
+    assert.equal(row.source, 'php');
   });
 
   test('multipart with .dxf drawing -> 201 + uploads row + private file', async () => {

@@ -1,7 +1,7 @@
 # PS Laser Instant Estimator & Drawing Upload (plain PHP)
 
 CS3111 Unit I — Server-side technologies (PHP). Dependency-free PHP 8.2 + MySQL (PDO),
-Bootstrap 4.5 + jQuery from CDN. Syllabus mapping: `docs/syllabus/unit-1-php.md`.
+Bootstrap 4.5 + jQuery from CDN. Syllabus mapping: `docs/PROJECT_GUIDE.md`.
 
 ## Run
 

@@ -1,7 +1,7 @@
 # PS Laser — Spring Boot API (CS3111 Unit IV)
 
 Main REST API of the PS Laser project (sheet-metal / CNC laser job shop, Pune): machine
-catalogue, laser-cutting estimates, saved quotes, work-order tracking, JWT auth, MySQL via JPA
+catalogue, laser-cutting estimates, saved quotes, JWT auth, MySQL via JPA
 and a MongoDB activity log. Implements `services/CONTRACT.md` exactly. Port **8081**.
 
 Stack: Spring Boot 3.5.16 (latest 3.x line), Java 21, Maven Wrapper, Spring MVC, Spring Data JPA
@@ -43,16 +43,11 @@ Seed admin: see `services/db/SEED_CREDENTIALS.md`.
 | GET | `/api/services`, `/api/materials` | public | |
 | POST | `/api/quotes/estimate` | public | CONTRACT estimate JSON, not saved |
 | POST | `/api/quotes` | public | + `customerName`, `customerPhone` → 201 with `quoteNo` `PSL-Q-YYYYMMDD-####` |
-| GET | `/api/work-orders/track?orderNo=&phone=` | public | phone must match (last 10 digits), phone masked in reply |
 | GET | `/api/me`, `/api/me/quotes` | JWT | quotes matched by the account's phone |
-| GET/POST | `/api/admin/work-orders` | JWT admin/staff | `?status=` filter; POST creates (order no `PSL-WO-YYYYMMDD-###` if omitted) |
-| GET/PUT | `/api/admin/work-orders/{id}` | JWT admin/staff | PUT with a new `status` adds a history row |
-| POST | `/api/admin/work-orders/{id}/events` | JWT admin/staff | `{status,note}` — @Transactional update + `work_order_events` insert |
 | GET | `/api/admin/enquiries` | JWT admin/staff | `?status=` |
 | GET | `/api/admin/activity` | JWT admin/staff | MongoDB, `?type=LOGIN&limit=50` |
 | GET | `/actuator/health`, `/actuator/info` | public | health includes custom `rateCard` |
 | GET | `/actuator/metrics`, `/actuator/env`, `/actuator/loggers` | JWT admin | |
-| WS | `/ws` (STOMP), `/ws-sockjs` (SockJS) | public | subscribe `/topic/work-orders` |
 
 Errors: `{ "status", "error", "message", "fieldErrors"? }`. JWT: HS256, claims `sub` (user id),
 `email`, `role`, `exp` (8 h), secret `JWT_SECRET` — the Node API verifies the same tokens.
@@ -62,18 +57,10 @@ Estimate rounding (shared by all estimators): each breakdown line rounded to 2 d
 Reference: MS 2 mm, 500×300, cut 1600 mm, 4 pierces, 2 bends, powder coat, qty 10 → 248.63 /
 2486.30 / 447.53 / **2933.83**. A thickness between rate bands (e.g. 3.005 mm) → 400 "No rate band".
 
-## Live work-order updates (messaging)
+## Events (in-process messaging)
 
-`WorkOrderService` publishes a `WorkOrderStatusChanged` application event inside the
-transaction; `ActivityEventListener` (`@Async` + `@TransactionalEventListener(AFTER_COMMIT)`)
-writes a MongoDB `activity_log` document and pushes the change to STOMP topic
-`/topic/work-orders`. Browser example (`@stomp/stompjs`):
-
-```js
-const client = new Client({ brokerURL: "ws://localhost:8081/ws" });
-client.onConnect = () => client.subscribe("/topic/work-orders", m => console.log(JSON.parse(m.body)));
-client.activate();
-```
+Services publish application events (login, registration, estimate, saved quote).
+`ActivityEventListener` handles them asynchronously and writes a MongoDB activity document.
 
 ## Configuration (environment variables)
 
@@ -108,7 +95,7 @@ MySQL (tests would modify shared data). The MongoDB repository is mocked there.
 Postman: import `postman/PSLaser.postman_collection.json` + `postman/PSLaser-localhost.postman_environment.json`,
 set `adminPassword` in the environment, run the collection (32 requests with test scripts; the login
 request stores `adminToken`). CLI: `npx newman run postman/PSLaser.postman_collection.json -e postman/PSLaser-localhost.postman_environment.json --env-var adminPassword=...`.
-The register / save-quote / create-work-order requests add test rows — delete them afterwards.
+The register / save-quote requests add test rows — delete them afterwards.
 
 ## Deploy
 

@@ -7,7 +7,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 /**
- * Enables {@code @Async} so application-event listeners (activity log, WebSocket push)
+ * Enables {@code @Async} so application-event listeners (activity log)
  * run on a background thread pool and never slow down the HTTP request.
  */
 @Configuration

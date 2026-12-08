@@ -7,12 +7,9 @@ MySQL database and the contracts below, so they can call each other.
 
 | Folder | Tech | Port | Syllabus unit | Feature |
 |---|---|---|---|---|
-| `/` (Next.js app, `src/`) | Next.js 16, React 19, TypeScript | 3001 | Unit V Advanced React | Public website (classic design) + `/quote` estimator + `/track` order tracking, SSR/SSG, hooks, state libs, API integration |
-| `services/react-portal/` | Vite + React + Redux + React Router + Flux | 5173 | Unit II React | Customer portal: machine catalogue, quote cart, login, my enquiries |
+| `/` (Next.js app, `src/`) | Next.js 16, React 19, TypeScript | 3001 | Units II and V | Public website + `/quote` estimator, SSG/ISR, hooks, state, API integration |
 | `services/php-estimator/` | Plain PHP 8.2 + MySQL (PDO) | 8000 (`php -S`) | Unit I PHP | Laser-cutting cost estimator + drawing upload + enquiry form |
-| `services/laravel-admin/` | Laravel (latest supporting PHP 8.2) | 8001 (`artisan serve`) | Unit I Laravel | Admin back office: enquiries, machines, rate card, work orders |
-| `services/servlet-jsp/` | Java Servlets + JSP on XAMPP Tomcat 8.5 (javax.servlet) | 8080 | Unit III | Order tracking + staff job-status desk (MVC, sessions, cookies, URL rewriting, JDBC) |
-| `services/spring-api/` | Spring Boot 3 (Java 21), Maven wrapper | 8081 | Unit IV | Main REST API: catalogue, estimates, work orders, auth (JWT), JPA MySQL + MongoDB |
+| `services/spring-api/` | Spring Boot 3 (Java 21), Maven wrapper | 8081 | Unit IV | Main REST API: catalogue, estimates, quotes, auth (JWT), JPA MySQL + MongoDB |
 | `services/node-api/` | Node 24 + Express | 4000 | Unit VI | Enquiry + drawing-upload API, file-system logging, static resources |
 | `services/db/` | MySQL (XAMPP MariaDB 10.4) | 3306 | all | `schema.sql`, `seed.sql`, `generate-seed.ts` |
 
@@ -23,7 +20,7 @@ Other infra: MongoDB in Docker on 27017 (`docker run -d --name pslaser-mongo -p 
 - Host `localhost:3306`, database `pslaser`, user `root`, empty password (XAMPP default — dev only). Every service reads `DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASSWORD` env vars with those defaults.
 - Start MySQL: `C:\xampp\mysql_start.bat` (or XAMPP control panel).
 - Reset: `mysql -uroot < services/db/schema.sql && mysql -uroot pslaser < services/db/seed.sql`.
-- Tables: `users` (Laravel-compatible, bcrypt `$2y$`), `machines`, `services`, `materials`, `rates` (SAMPLE prices, `is_sample=1`), `settings`, `enquiries`, `uploads`, `quotes`, `work_orders`, `work_order_events`. Framework-owned tables (Laravel sessions/cache/jobs, etc.) may be added with their own migrations — never alter or drop the shared tables above from a framework migration.
+- Tables: `users` (bcrypt `$2y$`), `machines`, `services`, `materials`, `rates` (SAMPLE prices, `is_sample=1`), `settings`, `enquiries`, `uploads`, `quotes`.
 - Seed admin login: see `services/db/SEED_CREDENTIALS.md` (test values only).
 
 ## Auth
@@ -32,7 +29,7 @@ Other infra: MongoDB in Docker on 27017 (`docker run -d --name pslaser-mongo -p 
 - Spring Boot issues tokens (`POST /api/auth/login`). Node verifies the same tokens for admin routes.
 - Header: `Authorization: Bearer <token>`.
 
-## Price estimate formula (identical in PHP, Spring, JSP, Next)
+## Price estimate formula (identical in PHP, Spring, Next)
 
 Inputs: `materialCode, thicknessMm, lengthMm, widthMm, cutLengthMm, pierces, bends, powderCoat (bool), quantity`.
 
@@ -60,10 +57,9 @@ Public:
 - `GET /api/services`, `GET /api/materials`
 - `POST /api/quotes/estimate` (body = estimate inputs) → estimate JSON (not saved)
 - `POST /api/quotes` (estimate inputs + `customerName`, `customerPhone`) → saved quote with `quoteNo`
-- `GET /api/work-orders/track?orderNo=...&phone=...` → order + events (phone must match)
 Authenticated (JWT):
 - `GET /api/me`, `GET /api/me/quotes` (customer's quotes by phone/email)
-- Admin/staff: `GET/POST/PUT /api/admin/work-orders`, `POST /api/admin/work-orders/{id}/events`, `GET /api/admin/enquiries`, `GET /api/admin/activity` (MongoDB)
+- Admin/staff: `GET /api/admin/enquiries`, `GET /api/admin/activity` (MongoDB)
 Ops: `/actuator/health`, `/actuator/info`, `/actuator/metrics`.
 Errors: `{ "status", "error", "message", "fieldErrors"?: {field: msg} }`.
 
@@ -77,7 +73,7 @@ Errors: `{ "status", "error", "message", "fieldErrors"?: {field: msg} }`.
 
 ## CORS
 
-All APIs allow origins `http://localhost:3001`, `http://localhost:5173`, `http://localhost:8000`, `http://localhost:8001`, `http://localhost:8080`.
+All APIs allow origins `http://localhost:3001` and `http://localhost:8000`.
 
 ## WhatsApp
 
@@ -85,4 +81,4 @@ All APIs allow origins `http://localhost:3001`, `http://localhost:5173`, `http:/
 
 ## Syllabus mapping
 
-Each part writes `docs/syllabus/unit-<n>-<name>.md`: a table of EVERY topic listed for its unit in the CS3111 syllabus → file path(s) and line ranges / short explanation of where it is demonstrated, plus how to run and test it. `docs/SYLLABUS-MAPPING.md` (root index) links them.
+See [docs/PROJECT_GUIDE.md](../docs/PROJECT_GUIDE.md).

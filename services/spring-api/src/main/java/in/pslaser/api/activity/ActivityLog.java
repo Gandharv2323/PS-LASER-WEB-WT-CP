@@ -8,7 +8,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 /**
  * NoSQL side of the project: a schema-less MongoDB document (collection {@code activity_log})
- * for audit events - logins, estimates, saved quotes, work-order status changes. The
+ * for audit events - logins, estimates, saved quotes. The
  * {@code details} map can hold different keys per event type, which is awkward in SQL.
  */
 @Document(collection = "activity_log")

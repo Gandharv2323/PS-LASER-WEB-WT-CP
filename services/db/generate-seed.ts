@@ -44,14 +44,6 @@ lines.push(
   "",
   "INSERT INTO settings (`key`, `value`) VALUES",
   "  ('bend_rate_inr', '8'), ('powder_coat_rate_per_sqm', '120'), ('gst_percent', '18'), ('rates_are_sample', '1');",
-  "",
-  "-- Demo work orders so the tracking pages have something to show (clearly fake customers).",
-  "INSERT INTO work_orders (order_no, customer_name, customer_phone, description, machine_slug, quantity, status, due_date) VALUES",
-  "  ('PSL-DEMO-001', 'Demo Customer A', '9000000001', 'MS 2 mm panel brackets, bent + powder coated', 'hsg-3kw-fiber-laser', 120, 'bending', DATE_ADD(CURDATE(), INTERVAL 5 DAY)),",
-  "  ('PSL-DEMO-002', 'Demo Customer B', '9000000002', 'SS 1.5 mm perforated grill (turret punched)', 'amada-vela-ii-32t-turret-punch', 40, 'inspection', DATE_ADD(CURDATE(), INTERVAL 2 DAY));",
-  "INSERT INTO work_order_events (work_order_id, status, note) VALUES",
-  "  (1, 'received', 'Drawing received on WhatsApp'), (1, 'cutting', 'Cut on 3 kW fiber laser'), (1, 'bending', 'On 175 T press brake'),",
-  "  (2, 'received', 'DXF approved'), (2, 'cutting', 'Punched on Amada 32 T'), (2, 'inspection', 'Dimensional check');",
 );
 
 writeFileSync(new URL("./seed.sql", import.meta.url), lines.join("\n") + "\n");

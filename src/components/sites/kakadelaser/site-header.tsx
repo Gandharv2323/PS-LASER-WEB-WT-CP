@@ -6,13 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { GENERAL_QUOTE_MESSAGE, company, services, whatsapp } from "@/lib/pslaser/data";
 import { isActive, mainNav, routes } from "@/lib/site/nav";
 
-/** Engineering dropdown: every service deep-links into /engineering-services, plus the machine list on home. */
-/** Online tools (Unit V pages): instant estimate + order tracking. */
+/** Online tools (Unit V pages): instant estimate. */
 const TOOL_ITEMS = [
   { label: "Estimate", href: "/quote" },
-  { label: "Track", href: "/track" },
 ];
 
+/** Engineering dropdown: every service deep-links into /engineering-services, plus the machine list on home. */
 const ENGINEERING_ITEMS = [
   ...services.map((s) => ({ label: s.title, href: `${routes.engineering}#${s.slug}` })),
   { label: "All machines", href: "/#machines" },

@@ -11,19 +11,6 @@
 export const MATERIAL_CODES = ["MS", "SS", "AL", "BR", "CU"] as const;
 export type MaterialCode = (typeof MATERIAL_CODES)[number];
 
-export const WORK_ORDER_STATUSES = [
-  "received",
-  "cutting",
-  "bending",
-  "welding",
-  "coating",
-  "inspection",
-  "dispatched",
-] as const;
-export type WorkOrderStatus = (typeof WORK_ORDER_STATUSES)[number];
-
-export type Role = "admin" | "staff" | "customer";
-
 /** Where a value came from: the live API or the typed offline fallback. */
 export type DataSource = "spring" | "offline";
 
@@ -101,71 +88,6 @@ export type EstimateNumberField = NumericKeys<EstimateInput>;
 
 /** Field-level validation messages, same shape Spring returns in `fieldErrors`. */
 export type FieldErrors<T> = Partial<Record<keyof T & string, string>>;
-
-/* ----------------------------------------------------------------------------------------
- * Work orders / tracking
- * -------------------------------------------------------------------------------------- */
-
-export interface WorkOrderEvent {
-  readonly status: WorkOrderStatus | string;
-  readonly note: string | null;
-  readonly createdAt: string | null;
-}
-
-export interface WorkOrder {
-  readonly id: number | null;
-  readonly orderNo: string;
-  readonly customerName: string;
-  readonly description: string;
-  readonly machineSlug: string | null;
-  readonly quantity: number;
-  readonly status: WorkOrderStatus;
-  readonly dueDate: string | null;
-  readonly updatedAt: string | null;
-}
-
-export interface TrackedOrder extends WorkOrder {
-  readonly events: readonly WorkOrderEvent[];
-}
-
-/** Public tracking view never needs internal ids: utility type Omit. */
-export type PublicOrder = Omit<TrackedOrder, "id">;
-
-/** Compact row for dashboard lists: utility type Pick. */
-export type WorkOrderRow = Pick<WorkOrder, "id" | "orderNo" | "customerName" | "status" | "quantity" | "dueDate" | "description" | "machineSlug" | "updatedAt">;
-
-/* ----------------------------------------------------------------------------------------
- * Auth
- * -------------------------------------------------------------------------------------- */
-
-export interface User {
-  readonly id: number;
-  readonly name: string;
-  readonly email: string;
-  readonly role: Role;
-}
-
-export interface LoginRequest {
-  email: string;
-  password: string;
-}
-
-export interface LoginResponse {
-  readonly token: string;
-  readonly user: User;
-}
-
-/** Claims Spring puts in the HS256 JWT (CONTRACT "Auth"). */
-export interface JwtClaims {
-  readonly sub: string;
-  readonly email: string;
-  readonly role: Role;
-  readonly exp: number;
-  readonly name?: string;
-}
-
-/** Session as the Next.js server sees it after verifying the httpOnly cookie. */
-export type Session = Readonly<{ email: string; role: Role; name: string; expiresAt: number }>;
 
 /* ----------------------------------------------------------------------------------------
  * Enquiries (Node API :4000)

@@ -32,7 +32,7 @@ export const config = Object.freeze({
   // Same secret + claims as the Spring Boot API (services/CONTRACT.md -> Auth).
   jwtSecret: env.JWT_SECRET ?? 'pslaser-dev-secret-change-me-0123456789abcdef',
   corsOrigins: (env.CORS_ORIGINS ??
-    'http://localhost:3001,http://localhost:5173,http://localhost:8000,http://localhost:8001,http://localhost:8080')
+    'http://localhost:3001,http://localhost:8000')
     .split(',').map((s) => s.trim()).filter(Boolean),
   whatsappNumber: env.WHATSAPP_NUMBER ?? '917719976990',
   uploadMaxBytes: int(env.UPLOAD_MAX_MB, 10) * 1024 * 1024,

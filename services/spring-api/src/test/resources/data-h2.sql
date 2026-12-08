@@ -10,7 +10,3 @@ INSERT INTO rates (material_code, thickness_from_mm, thickness_to_mm, cut_rate_p
 INSERT INTO settings (`key`, `value`) VALUES
   ('bend_rate_inr', '8'), ('powder_coat_rate_per_sqm', '120'), ('gst_percent', '18'), ('rates_are_sample', '1');
 
-INSERT INTO work_orders (order_no, customer_name, customer_phone, description, machine_slug, quantity, status) VALUES
-  ('PSL-DEMO-001', 'Demo Customer A', '9000000001', 'MS 2 mm panel brackets', 'hsg-3kw-fiber-laser', 120, 'bending');
-INSERT INTO work_order_events (work_order_id, status, note) VALUES
-  (1, 'received', 'Drawing received'), (1, 'cutting', 'Cut on 3 kW'), (1, 'bending', 'On press brake');

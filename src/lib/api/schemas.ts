@@ -5,20 +5,14 @@
 import {
   BREAKDOWN_KEYS,
   MATERIAL_CODES,
-  WORK_ORDER_STATUSES,
   type ApiErrorBody,
   type Breakdown,
   type EnquiryCreated,
   type EstimateEnvelope,
   type EstimateResult,
-  type LoginResponse,
   type Material,
-  type TrackedOrder,
-  type WorkOrder,
-  type WorkOrderEvent,
 } from "./types";
 import {
-  array,
   boolean,
   isObject,
   list,
@@ -26,14 +20,12 @@ import {
   nullable,
   number,
   object,
-  pick,
   string,
   withDefault,
   type Schema,
 } from "./validate";
 
 export const materialCode = literal(MATERIAL_CODES);
-export const workOrderStatus = literal(WORK_ORDER_STATUSES);
 
 export const materialSchema: Schema<Material> = object({
   code: [materialCode, "materialCode", "material_code"],
@@ -66,45 +58,6 @@ export const estimateSchema: Schema<EstimateResult> = object({
 export const estimateEnvelopeSchema: Schema<EstimateEnvelope> = object({
   source: [literal(["spring", "offline"] as const)],
   estimate: [estimateSchema],
-});
-
-const eventSchema: Schema<WorkOrderEvent> = object({
-  status: [string],
-  note: [nullable(string)],
-  createdAt: [nullable(string), "created_at", "at", "timestamp"],
-});
-
-export const workOrderSchema: Schema<WorkOrder> = object({
-  id: [nullable(number)],
-  orderNo: [string, "order_no", "orderNumber"],
-  customerName: [withDefault(string, ""), "customer_name"],
-  description: [withDefault(string, ""), "desc"],
-  machineSlug: [nullable(string), "machine_slug", "machine"],
-  quantity: [withDefault(number, 1), "qty"],
-  status: [workOrderStatus],
-  dueDate: [nullable(string), "due_date"],
-  updatedAt: [nullable(string), "updated_at"],
-});
-export const workOrdersSchema: Schema<WorkOrder[]> = list(workOrderSchema);
-
-/** Tracking accepts `{...order, events}` or `{order:{...}, events:[...]}`. */
-export const trackedOrderSchema: Schema<TrackedOrder> = (v, path = "") => {
-  if (!isObject(v)) throw new Error("tracking response is not an object");
-  const orderPart = isObject(v.order) ? v.order : isObject(v.workOrder) ? v.workOrder : v;
-  const events = pick(v, "events") ?? pick(orderPart, "events") ?? [];
-  return { ...workOrderSchema(orderPart, path), events: array(eventSchema)(events, "events") };
-};
-
-export const loginResponseSchema: Schema<LoginResponse> = object({
-  token: [string, "accessToken", "jwt"],
-  user: [
-    object({
-      id: [number],
-      name: [withDefault(string, "")],
-      email: [string],
-      role: [literal(["admin", "staff", "customer"] as const)],
-    }),
-  ],
 });
 
 export const enquiryCreatedSchema: Schema<EnquiryCreated> = object({

@@ -3,7 +3,7 @@
 CS3111 Unit VI. Stores website enquiries (with an optional CAD drawing) in the shared
 `pslaser` MySQL database and returns a WhatsApp link, so every quote stays
 WhatsApp-first. Staff routes accept the JWT issued by the Spring Boot API.
-Syllabus mapping: [`docs/syllabus/unit-6-node.md`](../../docs/syllabus/unit-6-node.md).
+Syllabus mapping: [`docs/PROJECT_GUIDE.md`](../../docs/PROJECT_GUIDE.md).
 
 ## Run
 
@@ -36,7 +36,7 @@ MySQL: XAMPP on `localhost:3306`, database `pslaser`, user `root`, no password
 
 Errors use the Spring API shape: `{status, error, message, fieldErrors?, requestId}`.
 
-`source` defaults to `node`; a caller may pass one of `next, react, php, laravel, jsp, spring, node`.
+`source` defaults to `node`; a caller may pass one of `next, php, spring, node`.
 
 ### curl
 

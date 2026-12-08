@@ -73,7 +73,7 @@ CREATE TABLE enquiries (
   service_slug  VARCHAR(80)  NULL,
   machine_slug  VARCHAR(80)  NULL,
   message       TEXT         NOT NULL,
-  source        VARCHAR(20) DEFAULT 'next' NOT NULL CHECK (source IN ('next','react','php','laravel','jsp','spring','node')),
+  source        VARCHAR(20) DEFAULT 'next' NOT NULL CHECK (source IN ('next','php','spring','node')),
   status        VARCHAR(20) DEFAULT 'new' NOT NULL CHECK (status IN ('new','contacted','quoted','won','lost')),
   created_at    TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at    TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
@@ -100,25 +100,4 @@ CREATE TABLE quotes (
   created_at     TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE work_orders (
-  id             BIGINT AUTO_INCREMENT PRIMARY KEY,
-  order_no       VARCHAR(30)  NOT NULL UNIQUE,
-  customer_name  VARCHAR(120) NOT NULL,
-  customer_phone VARCHAR(20)  NOT NULL,
-  description    VARCHAR(255) NOT NULL,
-  machine_slug   VARCHAR(80)  NULL,
-  quantity       INT NOT NULL DEFAULT 1,
-  status         VARCHAR(20) DEFAULT 'received' NOT NULL CHECK (status IN ('received','cutting','bending','welding','coating','inspection','dispatched')),
-  due_date       DATE NULL,
-  created_at     TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at     TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
-);
 
-CREATE TABLE work_order_events (
-  id            BIGINT AUTO_INCREMENT PRIMARY KEY,
-  work_order_id BIGINT NOT NULL,
-  status        VARCHAR(20) NOT NULL,
-  note          VARCHAR(255) NULL,
-  created_at    TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_events_order FOREIGN KEY (work_order_id) REFERENCES work_orders(id) ON DELETE CASCADE
-);

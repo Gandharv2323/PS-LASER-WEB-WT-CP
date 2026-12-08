@@ -16,7 +16,6 @@ const half = Math.ceil(mainNav.length / 2);
 /** Online tools (Unit V pages) listed after the main nav. */
 const TOOL_LINKS = [
   { href: "/quote", label: "Instant Estimate" },
-  { href: "/track", label: "Track Order" },
 ];
 const NAV_COLUMNS = [mainNav.slice(0, half), [...mainNav.slice(half), ...TOOL_LINKS]];
 

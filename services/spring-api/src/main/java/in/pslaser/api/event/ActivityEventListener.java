@@ -5,36 +5,23 @@ import in.pslaser.api.event.DomainEvents.EstimateCalculated;
 import in.pslaser.api.event.DomainEvents.QuoteSaved;
 import in.pslaser.api.event.DomainEvents.UserLoggedIn;
 import in.pslaser.api.event.DomainEvents.UserRegistered;
-import in.pslaser.api.event.DomainEvents.WorkOrderStatusChanged;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.context.event.EventListener;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.event.TransactionPhase;
-import org.springframework.transaction.event.TransactionalEventListener;
 
 /**
  * Messaging consumers. Each handler runs on the async pool ({@code @Async}) so HTTP requests
- * return immediately; the work is: write a MongoDB activity document and, for status changes,
- * push a STOMP message to {@code /topic/work-orders} for live dashboards.
+ * return immediately; the work is to write a MongoDB activity document.
  */
 @Component
 public class ActivityEventListener {
 
-	public static final String WORK_ORDER_TOPIC = "/topic/work-orders";
-
-	private static final Logger log = LoggerFactory.getLogger(ActivityEventListener.class);
-
 	private final ActivityService activity;
-	private final SimpMessagingTemplate broker;
 
-	public ActivityEventListener(ActivityService activity, SimpMessagingTemplate broker) {
+	public ActivityEventListener(ActivityService activity) {
 		this.activity = activity;
-		this.broker = broker;
 	}
 
 	@Async
@@ -64,27 +51,6 @@ public class ActivityEventListener {
 	public void onQuoteSaved(QuoteSaved e) {
 		activity.record("QUOTE_SAVED", e.customerPhone(), "Quote " + e.quoteNo() + " saved",
 				details("quoteNo", e.quoteNo(), "amountInr", e.amountInr().toPlainString()));
-	}
-
-	/**
-	 * "WorkOrderStatusChanged" handler. {@code @TransactionalEventListener(AFTER_COMMIT)} is an
-	 * {@code @EventListener} that waits for the DB commit, so dashboards never see a status that
-	 * was rolled back.
-	 */
-	@Async
-	@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT, fallbackExecution = true)
-	public void onStatusChanged(WorkOrderStatusChanged e) {
-		Map<String, Object> payload = details("workOrderId", e.workOrderId(), "orderNo", e.orderNo(),
-				"from", e.fromStatus(), "to", e.toStatus(), "note", e.note(), "at", e.at().toString());
-		activity.record("STATUS_CHANGED", e.changedBy(),
-				e.orderNo() + ": " + e.fromStatus() + " -> " + e.toStatus(), payload);
-		try {
-			broker.convertAndSend(WORK_ORDER_TOPIC, payload);
-			log.info("Pushed {} {} -> {} to {}", e.orderNo(), e.fromStatus(), e.toStatus(), WORK_ORDER_TOPIC);
-		}
-		catch (RuntimeException ex) {
-			log.warn("WebSocket push failed: {}", ex.getMessage());
-		}
 	}
 
 	private static Map<String, Object> details(Object... kv) {

@@ -1,8 +1,8 @@
 {
-  "name": "ai-website-clone-template",
+  "name": "ps-laser-web",
   "version": "0.6.1",
   "private": true,
-  "description": "Clone any website into a clean, modern Next.js codebase using AI coding agents",
+  "description": "PS Laser web platform (CS3111 Web Technologies project)",
   "author": "JCodesMore",
   "license": "MIT",
   "repository": {
@@ -14,14 +14,9 @@
     "url": "https://github.com/JCodesMore/ai-website-cloner-template/issues"
   },
   "keywords": [
-    "claude-code",
-    "website-clone",
-    "reverse-engineering",
-    "nextjs",
-    "ai",
-    "template",
-    "tailwindcss",
-    "shadcn-ui"
+    "laser-cutting",
+    "estimator",
+    "nextjs"
   ],
   "engines": {
     "node": ">=24"

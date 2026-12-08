@@ -38,7 +38,7 @@
       <h2><span class="m post">POST</span> /api/enquiries</h2>
       <p>Public, rate-limited. JSON or <code>multipart/form-data</code>. Fields: <code>name</code>, <code>phone</code>,
         <code>message</code> (required), <code>email</code>, <code>serviceSlug</code>, <code>machineSlug</code>,
-        <code>source</code> (next | react | php | laravel | jsp | spring | node; default node).
+        <code>source</code> (next | php | spring | node; default node).
         Optional file <code>drawing</code>: dxf, dwg, pdf, png, jpg &le; 10 MB. Returns <code>201 { id, whatsappUrl }</code>.</p>
       <pre>curl -X POST http://localhost:4000/api/enquiries \
   -H "Content-Type: application/json" \

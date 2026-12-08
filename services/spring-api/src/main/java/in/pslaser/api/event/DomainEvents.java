@@ -1,7 +1,6 @@
 package in.pslaser.api.event;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 
 /**
  * Application events (in-process messaging). Services publish them with
@@ -23,10 +22,5 @@ public final class DomainEvents {
 	}
 
 	public record QuoteSaved(String quoteNo, String customerPhone, BigDecimal amountInr) {
-	}
-
-	/** Fired inside the @Transactional status update; delivered AFTER the transaction commits. */
-	public record WorkOrderStatusChanged(Long workOrderId, String orderNo, String fromStatus, String toStatus,
-			String note, String changedBy, Instant at) {
 	}
 }
