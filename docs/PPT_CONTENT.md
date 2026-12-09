@@ -3,17 +3,17 @@
 ## How to use this file
 
 1. Open a new Claude chat.
-2. Attach this file, all the images in `docs/ppt-assets/`, and your old presentation PDF (for the look only).
+2. Attach this file, all the images in `docs/ppt-assets/`, and your old presentation (.pptx, for the look only).
 3. Paste this prompt:
 
-> Make a PowerPoint of exactly 20 slides from PPT_CONTENT.md. Use my old PDF only for the visual style: dark title slide, small orange section label above each heading, Vishwakarma logo at top left, footer bar "BRACT'S, Vishwakarma Institute of Technology, Pune-37". Take all text, numbers and names only from PPT_CONTENT.md, not from the old PDF, because the project has changed. Insert the images named on each slide. No text may overflow its box or overlap the footer: reduce the amount of text per box or the font size instead, but keep body text at 14 pt or more. Do not add features, numbers or references that are not in the file.
+> Make a PowerPoint of exactly 20 slides from PPT_CONTENT.md. Use my old presentation only for the visual style: dark title slide, small orange section label above each heading, Vishwakarma logo at top left, footer bar "BRACT'S, Vishwakarma Institute of Technology, Pune-37". Take all text, numbers and names only from PPT_CONTENT.md, not from the old presentation, because the project has changed. Insert the images named on each slide. No text may overflow its box or overlap the footer: reduce the amount of text per box or the font size instead, but keep body text at 14 pt or more. Do not add features, numbers or references that are not in the file.
 
 ---
 
 ## Slide 1: Title
 **Label:** CS3111 WEB TECHNOLOGIES · CAPSTONE PROJECT
 **Title:** PS Laser Web Platform
-**Subtitle:** A Multi-Stack Web System for Laser-Cutting Cost Estimation and Enquiry Capture
+**Subtitle:** A Multi-Stack Web System for Lead Generation and Quotation in a Laser-Cutting Job Shop
 
 Three columns:
 - **System:** 4 applications + 2 data stores, one shared MySQL schema, one written contract
@@ -21,35 +21,35 @@ Three columns:
 - **Team (Group K4):** Vishal Sharma, Gaurav Shende, Rivan Shetty, Gandharv Shinde
 
 ## Slide 2: Introduction
-**Label:** INTRODUCTION · **Heading:** One business, four cooperating applications
+**Label:** INTRODUCTION · **Heading:** From website visitor to quotation
 
 Four boxes:
-- **Pricing inputs:** Material, thickness, size, cut length, pierces, bends and coating decide the price of a part.
-- **What we built:** A website with an instant estimate, and enquiry capture with drawing upload.
-- **Contract-first:** One document fixes the database, token, price formula and API shapes.
+- **Bring leads:** A mobile-friendly website with local search basics and WhatsApp "Get Quote" buttons.
+- **Capture leads:** An enquiry form that takes the requirement and the drawing file.
+- **Give quotations:** An instant indicative price from part details, which can be saved as a numbered quotation.
 - **Live:** The website runs at pslaser.online.
 
 ## Slide 3: Problem statement
-**Label:** PROBLEM STATEMENT · **Heading:** Four problems in the shop's current process
+**Label:** PROBLEM STATEMENT · **Heading:** Four problems in winning a customer
 
-- **P1** No quick way to get an indicative price from part details
-- **P2** Requirements and drawings arrive in an unstructured way by phone and chat
-- **P3** Customers need an easy way to see machines and services on a phone
+- **P1** The shop needs to be found online and show its machines and services on a phone
+- **P2** Requirements and drawings arrive unstructured by phone and chat, so leads are hard to follow up
+- **P3** No quick way to give a quotation from part details
 - **P4** Different technology stacks must stay consistent on one data model
 
 ## Slide 4: Aim
 **Label:** AIM
-**Large text:** Design and implement a contract-driven web platform that presents the business, computes indicative estimates and captures enquiries with drawing files.
+**Large text:** Design and implement a web platform that brings in customer leads, captures their requirements with drawing files and turns them into quotations.
 
-Four columns: **Present** (website and catalogue) · **Estimate** (one formula, three languages) · **Capture** (enquiry and drawing) · **Secure** (login, roles, validation)
+Four columns: **Attract** (website, local SEO, WhatsApp) · **Capture** (enquiry and drawing) · **Quote** (instant price, numbered quotation) · **Secure** (login, roles, validation)
 
 ## Slide 5: Objectives
 **Label:** OBJECTIVES · **Heading:** Six testable objectives
 
-- **O1** One estimate formula giving the same result in TypeScript, Java and PHP
-- **O2** REST APIs with JWT login (Spring Boot) accepted by Node.js
-- **O3** Validated drawing upload with private file storage
-- **O4** A mobile-friendly website with search-engine basics
+- **O1** A mobile-friendly website with search-engine basics that invites enquiries
+- **O2** Lead capture with validated drawing upload and private file storage
+- **O3** One quotation formula giving the same result in TypeScript, Java and PHP
+- **O4** REST APIs with JWT login (Spring Boot) accepted by Node.js
 - **O5** Advanced React: TypeScript, static rendering, hooks, state library, performance tuning
 - **O6** Verification by automated tests and cross-stack comparison
 
@@ -65,7 +65,7 @@ Four columns: **Present** (website and catalogue) · **Estimate** (one formula, 
 | OWASP Top 10:2021 | Access control, validation, CSRF, rate limit |
 | DeMarco 1978; Gane and Sarson 1979 | Data flow diagrams |
 
-**Gap box:** The challenge is engineering integration: one domain implemented consistently across three languages on one database. It is not new research in cost estimation.
+**Gap box:** The challenge is engineering integration: leads and quotations handled consistently across three languages on one database. It is not new research.
 
 ## Slide 7: Technology stack
 **Heading:** Technology stack by layer
@@ -95,26 +95,26 @@ Four columns: **Present** (website and catalogue) · **Estimate** (one formula, 
 ## Slide 11: DFD Level 2
 **Label:** DFD LEVEL 2 · **Heading:** Process 2.0: compute estimate
 **Image (large):** `dfd-level2-estimate.png`
-**One line below:** Invalid input returns HTTP 400; saving the quote is optional.
+**One line below:** Invalid input returns HTTP 400; saving the quotation is optional.
 
 ## Slide 12: Modules
 **Label:** METHODOLOGY · **Heading:** Eight modules, one contract
 
 | ID | Module | Built in |
 |---|---|---|
-| M1 | Content and catalogue | Next.js, Spring |
-| M2 | Estimation engine | Spring, TypeScript, PHP |
-| M3 | Enquiry and drawing ingestion | Node.js, PHP |
+| M1 | Website and catalogue | Next.js, Spring |
+| M2 | Quotation engine | Spring, TypeScript, PHP |
+| M3 | Lead capture with drawing upload | Node.js, PHP |
 | M4 | Authentication and roles | Spring, Node.js |
 | M5 | Events and activity log | Spring, MongoDB |
-| M6 | Staff APIs | Spring, Node.js |
+| M6 | Staff APIs and lead status | Spring, Node.js |
 | M7 | Server-side PHP application | PHP, MySQL |
 | M8 | Contract and data layer | CONTRACT.md, schema.sql |
 
 **Side note:** Iterative-incremental, contract-first: one module built and verified at a time.
 
-## Slide 13: Estimation engine
-**Label:** M2 ESTIMATION ENGINE · **Heading:** One formula, three implementations
+## Slide 13: Quotation engine
+**Label:** M2 QUOTATION ENGINE · **Heading:** How a quotation is calculated
 
 Left (code block):
 ```
@@ -141,10 +141,10 @@ Right (table). Caption: MS 2 mm, 500 × 300 mm, cut 1600 mm, 4 pierces, 2 bends,
 | GST 18% | 447.53 |
 | **Total** | **2,933.83** |
 
-Footnote: Sample rate card; each line rounded half-up to 2 decimals.
+Footnote: Sample rate card. A saved quotation gets a number like PSL-Q-YYYYMMDD-####.
 
-## Slide 14: Enquiry pipeline
-**Label:** M3 ENQUIRY AND DRAWING INGESTION · **Heading:** What happens to an enquiry
+## Slide 14: Lead capture
+**Label:** M3 LEAD CAPTURE · **Heading:** What happens to a lead
 
 Seven small boxes in a row or two:
 1. Security headers and CORS
@@ -154,6 +154,8 @@ Seven small boxes in a row or two:
 5. Field validation (zod)
 6. Save to MySQL; file stored under a random name
 7. Reply with enquiry id and WhatsApp link
+
+**One line below:** Staff track each lead through the API: new → contacted → quoted → won or lost.
 
 ## Slide 15: Authentication and security
 **Label:** M4 AUTHENTICATION · **Heading:** One token, two servers
@@ -178,14 +180,14 @@ Five boxes:
 - **Node.js:** http server, Express, middleware, file system, events, static files, MySQL pool
 
 ## Slide 17: Screens
-**Label:** RESULTS · **Heading:** Website, estimator and mobile view
+**Label:** RESULTS · **Heading:** Website, quotation and mobile view
 **Images:** `screen-home.png`, `screen-estimate.png`, `screen-php.png`, and the two phone images `screen-mobile-home.png`, `screen-mobile-estimate.png`
 Give each image a short caption. Large enough to read; no body text.
 
 ## Slide 18: Testing and results
 **Label:** TESTING · **Heading:** Measured on 8 December 2026
 
-Four large numbers: **14/14** Spring tests · **33/33** Node.js tests · **30.1 ms** median estimate time · **39.1 ms** 95th percentile
+Four large numbers: **14/14** Spring tests · **33/33** Node.js tests · **30.1 ms** median quotation time · **39.1 ms** 95th percentile
 
 | Check | Result |
 |---|---|
@@ -201,30 +203,30 @@ Footnote: 100 requests, one laptop, one user. Not a load test.
 
 | Member | Area | Contribution |
 |---|---|---|
-| Gandharv Shinde | Features | Website, estimator screen, mobile layout, SEO, deployment, integration |
+| Gandharv Shinde | Features | Website, quotation screen, mobile layout, SEO, deployment, integration |
 | Rivan Shetty | Technical: backend and security | Spring Boot API, JWT and roles, JPA and MongoDB, events, Spring tests |
-| Gaurav Shende | Technical: PHP, Node.js, database | Enquiry API, upload, PHP estimator, schema, validation, Node tests |
+| Gaurav Shende | Technical: PHP, Node.js, database | Lead capture API, upload, PHP quotation app, schema, validation, Node tests |
 | Vishal Sharma | Mathematical | Price formula, rate bands, rounding, GST, nesting, test case, timing statistics |
 
 ## Slide 20: Conclusion and future scope
 **Label:** CONCLUSION · **Heading:** What works, and what comes next
 
 Left, **Achieved:**
-- Live mobile-friendly website at pslaser.online
-- Same estimate in three languages
-- Enquiry capture with drawing upload
+- Live website at pslaser.online with WhatsApp quote buttons
+- Lead capture with drawing upload
+- Quotation with the same total in three languages
 - JWT shared between Java and Node.js
 
 Middle, **Limitations:**
 - Sample rate card
-- APIs and database run locally only
+- Live site does not store leads yet; APIs and database run locally
 - No admin screen
 - Cut length is typed by hand
 
 Right, **Future scope:**
+- Host APIs and database so the live site stores leads
+- Staff screen to follow up leads
 - Real rate card
 - Read cut length from DXF files
-- Host APIs and database
-- Staff admin screen
 
 Bottom line: **Thank you. Questions?**

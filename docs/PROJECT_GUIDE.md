@@ -6,14 +6,14 @@ Live website: https://pslaser.online · Code: https://github.com/Gandharv2323/PS
 
 ## 1. The project in one minute
 
-PS Laser is a sheet-metal and CNC laser-cutting job shop at Velu, Bhor, Pune. A customer wants two things: **a rough price quickly** and **an easy way to send a drawing**.
+PS Laser is a sheet-metal and CNC laser-cutting job shop at Velu, Bhor, Pune. The shop needs two things from its website: **leads** (customers who get in touch) and **quotations** (a price to give them quickly).
 
-This platform does both:
+This platform is a **lead generation and quotation system**. The path is: visitor, lead, quotation.
 
-1. Shows the company, its machines and services on a mobile-friendly website.
-2. Calculates an **indicative price** from part details (material, size, cut length, holes, bends, coating, quantity).
-3. Collects **enquiries with drawing files**.
-4. Hands the customer to **WhatsApp** for the final quote.
+1. **Bring leads:** a mobile-friendly website with machines, services, local search basics (SEO) and WhatsApp "Get Quote" buttons.
+2. **Capture leads:** an enquiry form that stores the customer's details and a drawing file (DXF, DWG, PDF, PNG, JPG). Staff can move each lead through new, contacted, quoted, won or lost.
+3. **Give quotations:** an **indicative price** from part details (material, size, cut length, holes, bends, coating, quantity). It can be saved as a numbered quotation (`PSL-Q-YYYYMMDD-####`).
+4. **Hand over to WhatsApp** for the final quote.
 
 The same price formula is written in three languages (TypeScript, Java, PHP) and gives the same answer.
 
@@ -56,6 +56,7 @@ flowchart LR
 - Quote cart saved in the browser, "Send all on WhatsApp"
 - Machine finder with filters
 - Enquiry form on the estimate page (stored through the Node API when it is running)
+- Contact form on `/contact-us` (checked in the browser, then opens WhatsApp with the message; nothing is stored)
 - Phone layout: bottom tab bar, quick-action buttons, image tiles
 - SEO: page titles, LocalBusiness structured data, `sitemap.xml`, `robots.txt`
 
@@ -235,6 +236,7 @@ Start all services **before** the demo and keep the tabs open.
 | 5 | Postman | login on `:8081`, copy token, call `GET :4000/api/enquiries` without and with it | 401 without token, 200 with it; one JWT works on Java and Node | Rivan | 2 min |
 | 6 | `localhost:4000` and `localhost:8081/actuator/health` | open both | API docs page, health monitoring | Rivan | 1 min |
 | 7 | GitHub and the code | open the folders | structure, tests, Git history | Gandharv | 1 min |
+| 8 | phpMyAdmin `localhost/phpmyadmin`, database `pslaser` | refresh `enquiries`, `uploads`, `quotes` after sending an enquiry | where each thing is saved (section 12) | Gaurav | 1 min |
 
 If Spring is stopped, the website still estimates and shows "Offline estimate". That is a good point to show fault tolerance.
 
@@ -275,3 +277,76 @@ Response time was measured on one laptop with one user. It is not a load test.
 - Staff have API access only, with no admin screen.
 - Two requests saving a quote at the same instant can get the same quote number, and one fails.
 - The embedded MongoDB log is cleared on restart.
+- A new enquiry is only saved. Nobody is told by e-mail or WhatsApp automatically.
+- On pslaser.online no lead is stored and no file can be uploaded; cookies and sessions exist only in the PHP app (section 13).
+- The local database still holds old test rows and some tables from removed apps.
+
+## 12. Where data is saved
+
+| What | Where | Written by |
+|---|---|---|
+| Enquiry (name, phone, message, source, status) | MySQL `pslaser`, table `enquiries` | Node (:4000), PHP (:8000) |
+| Drawing details (original name, stored path, size) | MySQL, table `uploads`, linked by `enquiry_id` | Node, PHP |
+| **Drawing file itself** | Disk: `services/node-api/storage/uploads/` or `services/php-estimator/storage/uploads/`, random file name, outside the public folder | Node, PHP |
+| Saved quotation (`PSL-Q-...`) | MySQL, table `quotes` | Spring (:8081), PHP |
+| Rates by thickness band | MySQL, table `rates` (read by Spring and PHP on every request) | changed only with SQL |
+| Material density, machines, services | MySQL, tables `materials`, `machines`, `services` | read only |
+| GST, bend rate, powder-coat rate | MySQL, table `settings` | read only |
+| Admin user (bcrypt password) | MySQL, table `users` | Spring |
+| Activity log (quote saved, login) | MongoDB (embedded in Spring) | Spring events |
+| Request and event logs | Files in `storage/logs/` of Node and PHP | Node, PHP |
+| Quote cart and tips on the website | Browser `localStorage` | website |
+
+Prices are **not live market prices**. They are rows in `rates`, marked `is_sample = 1`. Change a row and the PHP app and Spring show the new price without a code change. The website's offline copy is fixed in code.
+
+Useful SQL for the demo:
+
+```
+SELECT e.id, e.name, e.source, e.status, u.original_name, u.stored_path
+FROM enquiries e LEFT JOIN uploads u ON u.enquiry_id = e.id ORDER BY e.id DESC;
+SELECT source, COUNT(*) FROM enquiries GROUP BY source;
+SELECT quote_no, customer_name, amount_inr, source FROM quotes ORDER BY id DESC;
+SELECT * FROM rates ORDER BY material_code, thickness_from_mm;
+```
+
+## 13. Validation, cookies, sessions and file upload
+
+| Topic | Where it is used | Live on pslaser.online? |
+|---|---|---|
+| **Validation: estimate** | website `lib/api/estimate.ts`, Spring annotations (`@NotNull @Positive @DecimalMax`), PHP `Estimator.php` | yes (website) |
+| **Validation: enquiry** | website forms, Node zod (`schemas/enquiry-schemas.js`), PHP `validate_enquiry()` | forms only; no server check |
+| **Cookies and sessions** | PHP app only: session cookie `PSLASER_EST`, `pref_material`, `pref_units`, CSRF token | no |
+| **Browser storage** | website `localStorage` (quote cart, tips) | yes |
+| **File upload** | Node (`middleware/upload.js`, multer) and PHP (`src/Uploader.php`, `finfo`); types DXF, DWG, PDF, PNG, JPG, up to 10 MB, random name | no, there is no upload field |
+
+Spring Boot does not handle file upload. The live website can only take a lead through WhatsApp and phone; storing leads, sessions and uploads is shown on the laptop.
+
+## 14. How the APIs work
+
+An API is a program that answers HTTP requests with JSON. Three paths matter:
+
+```
+Estimate:  browser -> Next.js /api/estimate -> Spring /api/quotes/estimate -> MySQL rates -> JSON
+           (Spring down: the website uses its own TypeScript formula, marked "offline")
+Enquiry:   browser -> Next.js Server Action -> Node /api/enquiries -> MySQL + storage/uploads
+Login:     email + password -> Spring -> JWT (HS256, 8 hours)
+           the same token is checked by Spring /api/admin/** and by Node /api/enquiries (staff)
+```
+
+Status codes to show: 200 or 201 success, 400 invalid input, 401 no token, 403 wrong role, 429 too many requests.
+
+## 15. Security controls, checked on 9 December 2026
+
+| Control | Where | Result of the check |
+|---|---|---|
+| JWT (HS256) | Spring `security/`, Node `middleware/auth.js` | no token: 401; fake token: 401, on both servers |
+| bcrypt | Spring `SecurityConfig` (`BCryptPasswordEncoder`, cost 10) | password stored as a hash |
+| CSRF token | PHP `csrf_valid()` with `hash_equals` | POST without token: "session had expired, nothing was sent" |
+| CORS allow-list | Node `middleware/cors.js`, Spring `SecurityConfig` | `localhost:3001` allowed; an unknown origin gets no allow header (Node) or 403 (Spring) |
+| Validation | Spring annotations, Node zod, PHP functions | bad input: 400 with field messages |
+| Rate limit | Node `middleware/rate-limit.js`, 20 per 15 minutes | covered by an automated test (429) |
+| Security headers | Node `helmet` | CSP, HSTS, `X-Frame-Options`, `nosniff` present |
+| Upload checks | Node and PHP | `.exe` rejected (400); a fake `.pdf` rejected because its content does not match (400); 11 MB rejected (413) |
+| Private files | `storage/` outside the public folder | `/storage/uploads/...` answers 404 on Node and PHP |
+| Cookie flags | PHP session cookie | `HttpOnly`, `SameSite=Lax` |
+| SQL injection | PHP PDO prepared statements, Spring JPA | no string-built queries |
