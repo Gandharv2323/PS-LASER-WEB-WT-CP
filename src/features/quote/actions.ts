@@ -62,7 +62,7 @@ export async function submitEnquiry(prev: EnquiryState, fd: FormData): Promise<E
     email: values.email || undefined,
     serviceSlug: "laser-cutting",
     message,
-    source: "nextjs-quote",
+    source: "next",
   };
   const fallbackUrl = whatsapp(`Hi PS Laser, I'm ${values.name} (${values.phone}).\n${message}`);
   const key = `${Date.now()}`;
