@@ -39,10 +39,10 @@ flowchart LR
 | Part | Folder | Port | Job |
 |---|---|---|---|
 | Website (Next.js) | `src/` | 3001 | Company pages and the `/quote` estimator |
-| PHP estimator | `services/php-estimator` | 8000 | Estimate, enquiry form, drawing upload |
-| Spring Boot API | `services/spring-api` | 8081 | Estimate, quotes, catalogue, login (JWT) |
-| Node.js API | `services/node-api` | 4000 | Enquiries and drawing upload |
-| MySQL (MariaDB) | `services/db` | 3306 | Shared database |
+| PHP estimator | `backend/php-estimator` | 8000 | Estimate, enquiry form, drawing upload |
+| Spring Boot API | `backend/spring-api` | 8081 | Estimate, quotes, catalogue, login (JWT) |
+| Node.js API | `backend/node-api` | 4000 | Enquiries and drawing upload |
+| MySQL (MariaDB) | `backend/db` | 3306 | Shared database |
 | MongoDB | started by Spring | embedded | Activity log |
 
 **On pslaser.online only the website is deployed** (Vercel). There the estimate uses the TypeScript formula, and contact goes through WhatsApp and phone. The other services run on a laptop for the demo.
@@ -137,7 +137,7 @@ Other maths in the project:
 
 ## 6. Concepts used, with where to find them
 
-### Server-side PHP (Unit I): `services/php-estimator`
+### Server-side PHP (Unit I): `backend/php-estimator`
 | Concept | Where |
 |---|---|
 | Form handling with `$_GET`, `$_POST`, `$_SERVER` | `public/index.php`, `public/enquiry.php` |
@@ -158,7 +158,7 @@ Other maths in the project:
 | Class component lifecycle | `components/advanced/error-boundary.tsx` |
 | Routing | Next.js App Router, `src/app/` |
 
-### Spring Boot (Unit IV): `services/spring-api`
+### Spring Boot (Unit IV): `backend/spring-api`
 | Concept | Where (under `src/main/java/in/pslaser/api`) |
 |---|---|
 | REST controllers, service and repository layers | `web/`, `service/`, `repository/` |
@@ -185,7 +185,7 @@ Other maths in the project:
 | Portal, error boundary, profiler | `components/advanced/` |
 | Backend-for-frontend route with offline fallback | `app/api/estimate/route.ts`, `lib/api/spring.ts` |
 
-### Node.js (Unit VI): `services/node-api`
+### Node.js (Unit VI): `backend/node-api`
 | Concept | Where (under `src`) |
 |---|---|
 | Plain `http` server | `raw-server.js` |
@@ -208,17 +208,17 @@ C:\xampp\mysql_start.bat
 ```
 First time only, load the database:
 ```
-mysql -uroot --default-character-set=utf8mb4 < services/db/schema.sql
-mysql -uroot --default-character-set=utf8mb4 pslaser < services/db/seed.sql
+mysql -uroot --default-character-set=utf8mb4 < backend/db/schema.sql   # safe to re-run; reset-dev.sql wipes (dev only)
+mysql -uroot --default-character-set=utf8mb4 pslaser < backend/db/seed.sql
 ```
 Then one terminal each:
 ```
-cd services/spring-api  &&  mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev,mongo-embedded"
-cd services/node-api    &&  npm install && npm start
+cd backend/spring-api  &&  mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev,mongo-embedded"
+cd backend/node-api    &&  npm install && npm start
 npm install && npm run dev -- -p 3001
-C:\xampp\php\php.exe -S localhost:8000 -t services/php-estimator/public
+C:\xampp\php\php.exe -S localhost:8000 -t backend/php-estimator/public
 ```
-Spring takes the longest to start. The staff test login is in `services/db/SEED_CREDENTIALS.md` (kept on the laptop, not on GitHub).
+Spring takes the longest to start. The staff test login is in `backend/db/SEED_CREDENTIALS.md` (kept on the laptop, not on GitHub).
 
 ## 8. Demo script
 
@@ -287,7 +287,7 @@ Response time was measured on one laptop with one user. It is not a load test.
 |---|---|---|
 | Enquiry (name, phone, message, source, status) | MySQL `pslaser`, table `enquiries` | Node (:4000), PHP (:8000) |
 | Drawing details (original name, stored path, size) | MySQL, table `uploads`, linked by `enquiry_id` | Node, PHP |
-| **Drawing file itself** | Disk: `services/node-api/storage/uploads/` or `services/php-estimator/storage/uploads/`, random file name, outside the public folder | Node, PHP |
+| **Drawing file itself** | Disk: `backend/node-api/storage/uploads/` or `backend/php-estimator/storage/uploads/`, random file name, outside the public folder | Node, PHP |
 | Saved quotation (`PSL-Q-...`) | MySQL, table `quotes` | Spring (:8081), PHP |
 | Rates by thickness band | MySQL, table `rates` (read by Spring and PHP on every request) | changed only with SQL |
 | Material density, machines, services | MySQL, tables `materials`, `machines`, `services` | read only |

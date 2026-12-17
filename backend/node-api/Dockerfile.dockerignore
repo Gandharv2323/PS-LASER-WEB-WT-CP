@@ -1,0 +1,15 @@
+# Used because the build context is backend/ (BuildKit reads <Dockerfile>.dockerignore).
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+spring-api
+php-estimator
+db/*.sql
+db/*.ts
+db/*.md
+node-api/storage
+node-api/test
+node-api/.dockerignore
+node-api/.gitignore
+node-api/Dockerfile*

@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend (lint, typecheck, test, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      SITE_URL: https://ci.pslaser.example # static pages bake this in at build time
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  node-api:
+    name: node-api (lint, migrate, test) on MySQL
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/node-api
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root-password --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PASSWORD: ci-root-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/node-api/package-lock.json
+      - run: npm ci
+      - name: Load schema and demo data
+        working-directory: backend/db
+        run: |
+          mysql -h127.0.0.1 -uroot -pci-root-password --default-character-set=utf8mb4 < schema.sql
+          mysql -h127.0.0.1 -uroot -pci-root-password --default-character-set=utf8mb4 pslaser < seed.sql
+      - run: npm run lint
+      - name: Migrations apply (and are idempotent on a schema.sql database)
+        run: |
+          npm run migrate
+          npm run migrate
+          npm run migrate:status
+      - run: npm test
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    needs: [frontend, node-api]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build node-api image
+        run: docker build -f backend/node-api/Dockerfile -t pslaser/node-api:ci backend
+      - name: Build web image
+        run: docker build --build-arg SITE_URL=https://ci.pslaser.example -t pslaser/web:ci frontend

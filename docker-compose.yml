@@ -1,0 +1,90 @@
+# Local PROD-LIKE stack: Next.js + node-api + MySQL, all built from this repo, NODE_ENV=production.
+# It exists to rehearse a deploy on your machine (same images, same fail-fast env validation) - not a production setup.
+#
+#   cp .env.example .env     # then fill in the secrets (commands are in the file)
+#   docker compose up --build
+#   open http://localhost:3000        node scripts/smoke.mjs --web http://localhost:3000 --api http://localhost:4000
+#
+# Reset the database:  docker compose down -v   (removes the mysql-data volume)
+name: pslaser
+
+x-node-api: &node-api
+  build:
+    context: ./backend
+    dockerfile: node-api/Dockerfile
+  image: pslaser/node-api:local
+  environment: &node-api-env
+    NODE_ENV: production
+    PORT: "4000"
+    DB_HOST: mysql
+    DB_PORT: "3306"
+    DB_NAME: pslaser
+    DB_USER: pslaser_app
+    DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+    INTERNAL_API_KEY: ${INTERNAL_API_KEY:?set INTERNAL_API_KEY in .env}
+    TRUST_PROXY: "false"                        # only the website calls this API, directly (no proxy in between)
+    CORS_ORIGINS: https://pslaser.example        # browsers never call node-api directly; production needs a valid https origin
+    LOG_LEVEL: info
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: pslaser
+      MYSQL_USER: pslaser_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # First start only (empty volume): create the schema, then LOCAL DEMO data. Never seed a real production database.
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./backend/db/seed.sql:/docker-entrypoint-initdb.d/02-demo-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  migrate:                                        # one-shot: applies pending backend/db/migrations, then exits
+    <<: *node-api
+    command: ["node", "scripts/migrate.js", "up"]
+    restart: "no"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  node-api:
+    <<: *node-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - uploads:/app/storage/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        SITE_URL: ${SITE_URL:-http://localhost:3000}
+    image: pslaser/web:local
+    restart: unless-stopped
+    environment:
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      NODE_API_URL: http://node-api:4000
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?set INTERNAL_API_KEY in .env}
+      TRUSTED_PROXY_HOPS: "0"                     # visitors connect straight to this container locally
+    ports:
+      - "3000:3000"
+    depends_on:
+      node-api:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
+  uploads:
