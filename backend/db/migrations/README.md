@@ -4,8 +4,8 @@
 existing table goes here as a numbered script, applied once, in order, by hand or by CI:
 
 ```
-migrations/001_add_enquiry_created_index.sql
-migrations/002_....sql
+migrations/001_add_enquiry_and_quote_indexes.sql
+migrations/002_add_enquiries_created_at_index.sql
 ```
 
 Rules: additive first (new column/index), never `DROP`/`TRUNCATE` in a migration without a backup and

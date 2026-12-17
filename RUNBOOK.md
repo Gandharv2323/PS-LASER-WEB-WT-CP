@@ -218,11 +218,58 @@ Never run `backend/db/reset-dev.sql` or load `seed.sql` against production: the 
 ### Required environment (the server prints what is missing)
 
 `web`: `SITE_URL`, `NODE_API_URL`, `INTERNAL_API_KEY`, `TRUSTED_PROXY_HOPS` (see `frontend/.env.example`).
-`node-api`: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `INTERNAL_API_KEY`, `TRUST_PROXY`, `CORS_ORIGINS`; optional `DB_SSL*`, `LOG_LEVEL` (see `backend/node-api/.env.example`).
+`node-api`: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `INTERNAL_API_KEY`, `TRUST_PROXY`, `CORS_ORIGINS`; optional `DB_SSL*`, `LOG_LEVEL`, and the two scaling switches below (see `backend/node-api/.env.example`).
+
+| Switch | Values | Use it when |
+|---|---|---|
+| `STORAGE_DRIVER` | `local` (default) or `s3` | `s3` as soon as the API runs on more than one instance or on a host whose disk is wiped on deploy. Needs `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` and `S3_REGION` (AWS) or `S3_ENDPOINT` (R2, MinIO, B2; `https://` in production). `local` in production logs a warning unless `STORAGE_LOCAL_PERSISTENT=true` (a persistent volume is mounted at `storage/uploads`) |
+| `REDIS_URL` | unset (default) or `redis://` / `rediss://` | Several `node-api` instances: shares the enquiry rate-limit counters. Unset = per-instance memory. Redis down = the limiter lets requests through and logs `redis_error` |
+
+The upload bucket is **private**: drawings are only served through `GET /api/enquiries/:id/drawing` (staff token). Never make it public. Switching `STORAGE_DRIVER` is safe: old rows keep their original locator (`storage/uploads/...` or `s3:...`) and stay readable while the files still exist.
 `web` and `node-api` must share the same `INTERNAL_API_KEY`. `TRUSTED_PROXY_HOPS` / `TRUST_PROXY` must equal the number of proxies/CDNs in front of each service, otherwise visitors' IPs are wrong and rate limiting misbehaves. Your proxy must pass the original `Host` (or `X-Forwarded-Host`), otherwise form submits fail with "Invalid Server Actions request".
 
-### Known limits (planned follow-ups)
+### Known limits
 
-- **Uploads are on local disk**: run a single `node-api` instance (with its `uploads` volume) until drawings move to object storage.
-- **Rate limiters are in memory** (`node-api` enquiries, `web` estimate): with several instances each counts separately.
+- **Uploads**: with `STORAGE_DRIVER=local` run a single `node-api` instance and keep its `uploads` volume; with `s3` the API is stateless and can scale out. Uploads are received in memory (max `UPLOAD_MAX_MB`, one file per request, rate limited) before being stored.
+- **Rate limiters**: the **enquiry** limiter (`node-api`) is shared across instances when `REDIS_URL` is set. The **`/api/estimate`** limiter in `web` is still per instance (in memory): it only protects a cheap calculation, so with N instances a visitor can make up to N x `ESTIMATE_RATE_MAX` calls per window. The enquiry limiter is the one that guards the database, WhatsApp and file storage.
+- Redis is only a counter store: losing it never loses data and never blocks enquiries (fail-open).
 - Spring Boot and PHP services are not part of this deployment.
+
+---
+
+## 6. Going live checklist
+
+Work top to bottom; each step says how to know it worked. Provider-neutral: use your host's names for "service", "environment variables" and "domain".
+A platform that only runs Next.js (serverless/static-edge) can host `web`, but `node-api` and MySQL still need a long-running host and a database.
+
+**A. Prepare the pieces**
+- [ ] MySQL 8 database + a dedicated user limited to that database (not root); note host/port. Managed MySQL over a public network: set `DB_SSL=true` (+ `DB_SSL_CA`).
+- [ ] Object storage: an S3-compatible **private** bucket and an access key that can read/write/delete objects in that bucket only. (Or, for a single instance: a persistent volume at `storage/uploads` and `STORAGE_LOCAL_PERSISTENT=true`.)
+- [ ] Only if you run more than one `node-api` instance: a Redis instance, `REDIS_URL` pointing at it.
+- [ ] Generate secrets (`JWT_SECRET`, `INTERNAL_API_KEY`: `node -e "console.log(require('crypto').randomBytes(36).toString('base64url'))"`). Store them in the host's secret store, never in git.
+
+**B. Environment variables** (names in section 5; examples in `frontend/.env.example`, `backend/node-api/.env.example`)
+- [ ] `node-api`: `NODE_ENV=production`, `DB_*`, `JWT_SECRET`, `INTERNAL_API_KEY`, `TRUST_PROXY` (number of proxies in front), `CORS_ORIGINS=https://<your-domain>`, `STORAGE_DRIVER` + `S3_*`, optional `REDIS_URL`.
+- [ ] `web`: `SITE_URL=https://<your-domain>` (**also as a build argument**: static pages bake it in), `NODE_API_URL=<internal address of node-api>`, the same `INTERNAL_API_KEY`, `TRUSTED_PROXY_HOPS`.
+- [ ] Check without starting: `cd backend/node-api && npm run check-env` (prints every problem). A wrong value makes the service exit at startup with a list; that is the intended safety net.
+
+**C. Database**
+- [ ] Fresh database: load `backend/db/schema.sql` **only** (never `seed.sql` / `reset-dev.sql` in production), then `npm run migrate`.
+- [ ] Existing database: **back it up first** (section 4), then `npm run migrate`; `npm run migrate:status` must show nothing pending.
+
+**D. Deploy and verify (before DNS points at it)**
+- [ ] Build and start both images (`docker build -f backend/node-api/Dockerfile backend`, `docker build --build-arg SITE_URL=https://<your-domain> frontend`).
+- [ ] `GET /healthz` and `GET /readyz` on `node-api` return 200; `GET /api/health` and `/api/ready` on `web` return 200 (`degraded` = node-api unreachable from web: fix `NODE_API_URL`).
+- [ ] Startup log of `node-api` (`server_started`) shows the intended `storage` driver and `rateLimitStore`, and **no** `storage_unreachable_at_startup` / `database_unreachable_at_startup` warnings.
+- [ ] Run the smoke tests (section 1), then submit one real enquiry **with a drawing** from the website. Then: it appears in the staff list, the drawing downloads, and with `s3` the object exists in the bucket (and is **not** publicly readable). Delete that test enquiry afterwards.
+
+**E. Domain and HTTPS**
+- [ ] Point DNS (`A`/`AAAA`/`CNAME`, apex and `www`) at your proxy/CDN/host; it must issue the TLS certificate and redirect `http` to `https`. Pick one canonical host and redirect the other to it.
+- [ ] The proxy forwards the original `Host` (or `X-Forwarded-Host`) and appends the client IP to `X-Forwarded-For`. Set `TRUSTED_PROXY_HOPS` (web) and `TRUST_PROXY` (node-api) to the real number of hops, then check in the logs that an enquiry shows your own public IP, not the proxy's.
+- [ ] `SITE_URL` equals the live address exactly (scheme + host, no trailing slash); `/robots.txt` and `/sitemap.xml` show that address.
+- [ ] Open the live site: padlock, no mixed-content warnings, contact map loads, an enquiry submits. Purge the CDN cache after every deploy (static pages are cached for a year).
+
+**F. After launch**
+- [ ] Uptime monitor on `web /api/ready` and `node-api /readyz` (alert on non-200 for 2+ minutes); alerts go to a person who can read this runbook.
+- [ ] Daily MySQL backup scheduled and one **restore tested** into a scratch database (section 4). The bucket needs its own retention/versioning setting at your provider.
+- [ ] Save the previous image/release id somewhere reachable: that is your rollback (section 3).

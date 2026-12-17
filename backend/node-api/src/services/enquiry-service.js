@@ -1,8 +1,9 @@
 // Enquiry data access (MySQL via mysql2/promise). Every value goes through a
 // placeholder (execute = server-side prepared statement).
-import path from 'node:path';
 import { pool, withTransaction } from '../db/pool.js';
-import { ROOT_DIR } from '../config/index.js';
+import { getStorage } from '../storage/index.js';
+import { logger } from '../utils/logger.js';
+import { extensionOf } from '../utils/file-ext.js';
 
 const toEnquiry = (row) => ({
   id: row.id,
@@ -19,29 +20,39 @@ const toEnquiry = (row) => ({
 });
 
 /**
- * Inserts the enquiry and (optionally) its drawing row in ONE transaction:
- * either both rows exist or neither does.
+ * Stores the drawing (if any), then inserts the enquiry and its drawing row in ONE transaction:
+ * either both rows exist or neither does. If the database insert fails the stored object is deleted again,
+ * so failed requests do not leave orphan files behind.
+ * `file` is the multer memory file ({ originalname, mimetype, size, buffer }).
  */
-export async function createEnquiry(data, file) {
-  return withTransaction(async (conn) => {
-    const [result] = await conn.execute(
-      `INSERT INTO enquiries (name, phone, email, service_slug, machine_slug, message, source)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [data.name, data.phone, data.email ?? null, data.serviceSlug ?? null, data.machineSlug ?? null, data.message, data.source],
-    );
-    const enquiryId = result.insertId;
-    let drawing = null;
-    if (file) {
-      // Store a project-relative POSIX path, e.g. storage/uploads/20261013-ab12....dxf
-      const storedPath = path.relative(ROOT_DIR, file.path).split(path.sep).join('/');
-      const [up] = await conn.execute(
-        `INSERT INTO uploads (enquiry_id, original_name, stored_path, mime, size_bytes) VALUES (?, ?, ?, ?, ?)`,
-        [enquiryId, file.originalname.slice(0, 255), storedPath, file.mimetype, file.size],
+export async function createEnquiry(data, file, storage = getStorage()) {
+  let locator = null;
+  if (file) {
+    const ext = extensionOf(file.originalname);
+    locator = await storage.put({ buffer: file.buffer, ext: ext === '.jpeg' ? '.jpg' : ext, contentType: file.mimetype });
+  }
+  try {
+    return await withTransaction(async (conn) => {
+      const [result] = await conn.execute(
+        `INSERT INTO enquiries (name, phone, email, service_slug, machine_slug, message, source)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [data.name, data.phone, data.email ?? null, data.serviceSlug ?? null, data.machineSlug ?? null, data.message, data.source],
       );
-      drawing = { id: up.insertId, originalName: file.originalname, sizeBytes: file.size, mime: file.mimetype };
-    }
-    return { id: enquiryId, drawing };
-  });
+      const enquiryId = result.insertId;
+      let drawing = null;
+      if (file) {
+        const [up] = await conn.execute(
+          `INSERT INTO uploads (enquiry_id, original_name, stored_path, mime, size_bytes) VALUES (?, ?, ?, ?, ?)`,
+          [enquiryId, file.originalname.slice(0, 255), locator, file.mimetype, file.size],
+        );
+        drawing = { id: up.insertId, originalName: file.originalname, sizeBytes: file.size, mime: file.mimetype };
+      }
+      return { id: enquiryId, drawing };
+    });
+  } catch (err) {
+    if (locator) await storage.remove(locator).catch((e) => logger.warn('orphan_upload_cleanup_failed', { locator, err: e }));
+    throw err;
+  }
 }
 
 export async function listEnquiries({ page, pageSize, status }) {
@@ -85,15 +96,11 @@ export async function updateEnquiryStatus(id, status) {
   return getEnquiry(id);
 }
 
-/** Latest drawing for an enquiry, with its absolute path on disk (staff download). */
+/** Latest drawing row for an enquiry (staff download); `stored_path` is the storage locator. */
 export async function getDrawingFile(enquiryId) {
   const [rows] = await pool.execute(
     'SELECT original_name, stored_path, mime, size_bytes FROM uploads WHERE enquiry_id = ? ORDER BY id DESC LIMIT 1',
     [enquiryId],
   );
-  if (!rows.length) return null;
-  const absPath = path.resolve(ROOT_DIR, rows[0].stored_path);
-  // Defence in depth: only ever read inside storage/uploads.
-  if (!absPath.startsWith(path.resolve(ROOT_DIR, 'storage', 'uploads') + path.sep)) return null;
-  return { ...rows[0], absPath };
+  return rows.length ? rows[0] : null;
 }

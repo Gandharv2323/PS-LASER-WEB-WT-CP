@@ -68,7 +68,7 @@ Errors: `{ "status", "error", "message", "fieldErrors"?: {field: msg} }`.
 
 - `GET /healthz` (liveness, `{status:"ok"}`) and `GET /readyz` (readiness: pings MySQL, `503` if unreachable or shutting down)
 - `GET /api/health` → `{ok, db}`; `200` when ready, `503` `{ok:false, db:false}` when MySQL is unreachable
-- `POST /api/enquiries` JSON `{name, phone, email?, serviceSlug?, machineSlug?, message, source?}` or `multipart/form-data` with optional `drawing` file (dxf, dwg, pdf, png, jpg; ≤ 10 MB) → `201 {id, whatsappUrl}`
+- `POST /api/enquiries` JSON `{name, phone, email?, serviceSlug?, machineSlug?, message, source?}` or `multipart/form-data` with optional `drawing` file (dxf, dwg, pdf, png, jpg; ≤ 10 MB) → `201 {id, whatsappUrl}` (the file is kept in `uploads` storage: local disk or an S3-compatible bucket, see node-api `STORAGE_DRIVER`; `uploads.stored_path` holds an opaque locator, never a public URL)
 - `GET /api/enquiries` (JWT admin/staff), `PATCH /api/enquiries/:id` `{status}` (JWT admin/staff)
 - `GET /api/catalogue` → machines + services from MySQL
 - Static: `GET /` serves `backend/node-api/public/` (API docs page).

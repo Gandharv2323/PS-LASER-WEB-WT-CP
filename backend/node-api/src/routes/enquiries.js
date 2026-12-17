@@ -1,5 +1,4 @@
 // /api/enquiries - public create (JSON or multipart drawing) + staff list/update.
-import fs from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { Router } from 'express';
 import { asyncHandler } from '../utils/async-handler.js';
@@ -10,6 +9,7 @@ import { drawingUpload, verifyMagicBytes } from '../middleware/upload.js';
 import { createEnquirySchema, listEnquiriesQuery, idParam, updateStatusSchema } from '../schemas/enquiry-schemas.js';
 import { createEnquiry, listEnquiries, updateEnquiryStatus, getDrawingFile } from '../services/enquiry-service.js';
 import { enquiryEvents, ENQUIRY_CREATED } from '../events/enquiry-events.js';
+import { getStorage, StorageNotFoundError } from '../storage/index.js';
 
 /** Router factory so the app (and tests) can inject the rate limiter. */
 export function enquiriesRouter({ rateLimiter }) {
@@ -21,7 +21,7 @@ export function enquiriesRouter({ rateLimiter }) {
     '/',
     rateLimiter,
     drawingUpload,
-    asyncHandler(verifyMagicBytes),
+    verifyMagicBytes,
     validate(createEnquirySchema),
     asyncHandler(async (req, res) => {
       const data = { ...req.valid.body, source: req.valid.body.source ?? 'node' };
@@ -58,7 +58,7 @@ export function enquiriesRouter({ rateLimiter }) {
     }),
   );
 
-  // GET /api/enquiries/:id/drawing  (admin/staff) - streams the private upload.
+  // GET /api/enquiries/:id/drawing  (admin/staff) - streams the private upload from the storage adapter.
   router.get(
     '/:id/drawing',
     staffOnly,
@@ -66,14 +66,18 @@ export function enquiriesRouter({ rateLimiter }) {
     asyncHandler(async (req, res) => {
       const file = await getDrawingFile(req.valid.params.id);
       if (!file) throw new HttpError(404, 'No drawing for this enquiry');
-      await fs.promises.access(file.absPath).catch(() => {
-        throw new HttpError(404, 'Drawing file missing on disk');
+      // The adapter (local disk or S3-compatible bucket) hands back a stream; the bucket itself is private
+      // and its URL is never shown to the client.
+      const stored = await getStorage().open(file.stored_path).catch((err) => {
+        if (err instanceof StorageNotFoundError) throw new HttpError(404, 'Drawing file missing in storage');
+        throw err;
       });
       res.attachment(file.original_name);
       res.type(file.mime || 'application/octet-stream');
       res.set('Content-Length', String(file.size_bytes));
+      res.set('Cache-Control', 'private, no-store');
       // Readable stream -> HTTP response; pipeline handles back-pressure + cleanup.
-      await pipeline(fs.createReadStream(file.absPath), res);
+      await pipeline(stored.stream, res);
     }),
   );
 

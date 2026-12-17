@@ -61,6 +61,22 @@ export const config = Object.freeze({
     windowMs: int(env.ENQUIRY_RATE_WINDOW_MIN, 15) * 60 * 1000,
     max: int(env.ENQUIRY_RATE_MAX, 20),
   }),
+  // Where drawing uploads are stored: "local" (disk, default) or "s3" (any S3-compatible bucket).
+  storage: Object.freeze({
+    driver: (env.STORAGE_DRIVER ?? '').trim() || 'local',
+    s3: Object.freeze({
+      endpoint: (env.S3_ENDPOINT ?? '').trim(), // empty = AWS S3 itself
+      bucket: (env.S3_BUCKET ?? '').trim(),
+      region: (env.S3_REGION ?? '').trim() || 'auto', // R2 and most self-hosted S3 accept "auto"/any
+      accessKeyId: (env.S3_ACCESS_KEY_ID ?? '').trim(),
+      secretAccessKey: (env.S3_SECRET_ACCESS_KEY ?? '').trim(),
+      keyPrefix: (env.S3_KEY_PREFIX ?? 'uploads').trim(),
+      // path-style (host/bucket/key) is the safe default for custom endpoints (MinIO, R2); AWS uses virtual-host style.
+      forcePathStyle: (env.S3_FORCE_PATH_STYLE ?? String(Boolean((env.S3_ENDPOINT ?? '').trim()))) === 'true',
+    }),
+  }),
+  // Optional shared store for rate limiting across several instances. Unset = in-memory (one instance).
+  redisUrl: (env.REDIS_URL ?? '').trim(),
   catalogueCacheMs: int(env.CATALOGUE_CACHE_SECONDS, 60) * 1000,
   paths: Object.freeze({
     public: path.join(ROOT_DIR, 'public'),

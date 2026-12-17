@@ -97,7 +97,8 @@ CREATE TABLE IF NOT EXISTS enquiries (
   created_at    TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at    TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_enquiries_status (status),
-  INDEX idx_enquiries_status_created (status, created_at)  -- keep in sync with migrations/001
+  INDEX idx_enquiries_status_created (status, created_at),  -- keep in sync with migrations/001
+  INDEX idx_enquiries_created (created_at)                  -- keep in sync with migrations/002
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS uploads (

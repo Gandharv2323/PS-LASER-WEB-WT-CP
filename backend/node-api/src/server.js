@@ -4,6 +4,8 @@ import { createApp } from './app.js';
 import { config } from './config/index.js';
 import { closePool, pingDb } from './db/pool.js';
 import { closeLogs } from './utils/file-logger.js';
+import { closeRedis } from './utils/redis.js';
+import { getStorage } from './storage/index.js';
 import { markShuttingDown } from './utils/lifecycle.js';
 import { logger } from './utils/logger.js';
 import { registerProcessHandlers } from './utils/process-handlers.js';
@@ -18,8 +20,12 @@ const server = app.listen(config.port, async () => {
     db: db ? 'up' : 'down',
     trustProxy: config.trustProxy,
     logLevel: config.log.level,
+    storage: getStorage().driver,
+    rateLimitStore: config.redisUrl ? 'redis' : 'memory',
     probes: ['/healthz', '/readyz'],
   });
+  const storageCheck = await getStorage().check();
+  if (!storageCheck.ok) logger.warn('storage_unreachable_at_startup', { driver: config.storage.driver, bucket: config.storage.s3.bucket, ...storageCheck });
   if (!db) logger.warn('database_unreachable_at_startup', { host: config.db.host, port: config.db.port });
 });
 
@@ -44,6 +50,7 @@ async function shutdown(reason, exitCode = 0) {
 
   server.close(async () => {
     await closePool().catch(() => {});
+    await closeRedis().catch(() => {});
     await closeLogs();
     logger.info('shutdown_complete', { exitCode });
     process.exit(exitCode);

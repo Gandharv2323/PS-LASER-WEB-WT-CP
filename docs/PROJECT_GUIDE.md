@@ -287,7 +287,7 @@ Response time was measured on one laptop with one user. It is not a load test.
 |---|---|---|
 | Enquiry (name, phone, message, source, status) | MySQL `pslaser`, table `enquiries` | Node (:4000), PHP (:8000) |
 | Drawing details (original name, stored path, size) | MySQL, table `uploads`, linked by `enquiry_id` | Node, PHP |
-| **Drawing file itself** | Disk: `backend/node-api/storage/uploads/` or `backend/php-estimator/storage/uploads/`, random file name, outside the public folder | Node, PHP |
+| **Drawing file itself** | Node: disk (`backend/node-api/storage/uploads/`, default) or an S3-compatible bucket (`STORAGE_DRIVER=s3`); PHP: disk `backend/php-estimator/storage/uploads/`, random file name, outside the public folder | Node, PHP |
 | Saved quotation (`PSL-Q-...`) | MySQL, table `quotes` | Spring (:8081), PHP |
 | Rates by thickness band | MySQL, table `rates` (read by Spring and PHP on every request) | changed only with SQL |
 | Material density, machines, services | MySQL, tables `materials`, `machines`, `services` | read only |

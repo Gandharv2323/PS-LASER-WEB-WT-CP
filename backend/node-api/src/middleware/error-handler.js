@@ -3,7 +3,6 @@
 import { STATUS_CODES } from 'node:http';
 import multer from 'multer';
 import { HttpError } from '../utils/http-error.js';
-import { discardUpload } from './upload.js';
 import { logger, sanitizeUrl } from '../utils/logger.js';
 
 export function notFound(req, res, next) {
@@ -12,7 +11,7 @@ export function notFound(req, res, next) {
 
 // Express recognises an error handler by its 4 parameters.
 // eslint-disable-next-line no-unused-vars
-export async function errorHandler(err, req, res, next) {
+export function errorHandler(err, req, res, next) {
   let status = 500;
   let message = 'Internal server error';
   let fieldErrors;
@@ -37,9 +36,6 @@ export async function errorHandler(err, req, res, next) {
   if (err instanceof HttpError && status >= 500) {
     logger.error('http_error', { requestId: req.id, method: req.method, url: sanitizeUrl(req.originalUrl), status, err });
   }
-
-  // Never keep a stored drawing for a request that failed.
-  await discardUpload(req.file).catch(() => {});
 
   if (res.headersSent) return;
   res.status(status).json({

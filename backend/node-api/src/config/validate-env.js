@@ -110,6 +110,58 @@ export function validateEnv(env) {
     warnings.push('DB_SSL_REJECT_UNAUTHORIZED=false: the connection is encrypted but the database certificate is NOT verified (man-in-the-middle possible). Provide DB_SSL_CA instead.');
   }
 
+  // --- upload storage ---
+  const driver = (env.STORAGE_DRIVER ?? '').trim() || 'local';
+  if (!['local', 's3'].includes(driver)) {
+    errors.push(`STORAGE_DRIVER must be local or s3 (got "${env.STORAGE_DRIVER}").`);
+  } else if (driver === 's3') {
+    for (const name of ['S3_BUCKET', 'S3_ACCESS_KEY_ID', 'S3_SECRET_ACCESS_KEY']) {
+      if (!set(name)) errors.push(`${name} is required when STORAGE_DRIVER=s3.`);
+    }
+    if (!set('S3_ENDPOINT') && !set('S3_REGION')) {
+      errors.push('S3_REGION is required when STORAGE_DRIVER=s3 and S3_ENDPOINT is not set (real AWS S3 needs the bucket region, e.g. ap-south-1).');
+    }
+    if (set('S3_ENDPOINT')) {
+      let endpoint = null;
+      try {
+        endpoint = new URL(env.S3_ENDPOINT.trim());
+      } catch {
+        errors.push(`S3_ENDPOINT "${env.S3_ENDPOINT}" is not a valid URL (example: https://<account>.r2.cloudflarestorage.com).`);
+      }
+      if (endpoint) {
+        if (!['http:', 'https:'].includes(endpoint.protocol)) errors.push('S3_ENDPOINT must start with http:// or https://.');
+        else if (production && endpoint.protocol !== 'https:' && !LOCAL_HOSTS.has(endpoint.hostname)) {
+          errors.push('S3_ENDPOINT must use https:// in production (credentials and drawings would travel unencrypted).');
+        }
+      }
+    }
+    if (set('S3_FORCE_PATH_STYLE') && !['true', 'false'].includes(env.S3_FORCE_PATH_STYLE)) {
+      errors.push(`S3_FORCE_PATH_STYLE must be true or false (got "${env.S3_FORCE_PATH_STYLE}").`);
+    }
+    if (set('S3_KEY_PREFIX') && /(^|\/)\.\.(\/|$)/.test(env.S3_KEY_PREFIX)) errors.push('S3_KEY_PREFIX must not contain "..".');
+  } else if (['S3_BUCKET', 'S3_ENDPOINT', 'S3_ACCESS_KEY_ID', 'S3_SECRET_ACCESS_KEY'].some(set)) {
+    warnings.push('S3_* variables are set but STORAGE_DRIVER is not "s3": uploads still go to local disk.');
+  }
+  if (driver === 'local' && production && env.STORAGE_LOCAL_PERSISTENT !== 'true') {
+    warnings.push('STORAGE_DRIVER=local in production: drawings are written to storage/uploads on this machine. Mount a persistent volume there (and run a single instance), or set STORAGE_DRIVER=s3. Set STORAGE_LOCAL_PERSISTENT=true once a volume is mounted to silence this warning.');
+  }
+
+  // --- Redis (optional shared rate-limit store) ---
+  if (set('REDIS_URL')) {
+    let redis = null;
+    try {
+      redis = new URL(env.REDIS_URL.trim());
+    } catch {
+      errors.push('REDIS_URL is not a valid URL (example: redis://:password@host:6379 or rediss://... for TLS).');
+    }
+    if (redis) {
+      if (!['redis:', 'rediss:'].includes(redis.protocol)) errors.push('REDIS_URL must start with redis:// or rediss://.');
+      else if (production && redis.protocol === 'redis:' && !LOCAL_HOSTS.has(redis.hostname)) {
+        warnings.push('REDIS_URL uses plain redis:// to a remote host: traffic is not encrypted. Use rediss:// (TLS) if your provider supports it, or keep it on a private network.');
+      }
+    }
+  }
+
   const trustProblem = trustProxyProblem(env.TRUST_PROXY);
   if (trustProblem) errors.push(trustProblem);
 

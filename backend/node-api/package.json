@@ -27,6 +27,7 @@
   "author": "PS Laser",
   "license": "UNLICENSED",
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1193.0",
     "cors": "2.8.6",
     "dotenv": "18.0.7",
     "express": "5.3.0",
@@ -35,6 +36,8 @@
     "jsonwebtoken": "9.0.3",
     "multer": "2.4.0",
     "mysql2": "3.24.6",
+    "rate-limit-redis": "6.0.2",
+    "redis": "6.4.0",
     "zod": "4.6.7"
   },
   "devDependencies": {

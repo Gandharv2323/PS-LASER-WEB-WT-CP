@@ -2,8 +2,9 @@
 #   docker build -f backend/node-api/Dockerfile -t pslaser/node-api backend
 #
 # Required runtime env in production (the process refuses to start without them): see backend/node-api/.env.example.
-#   Logs go to stdout/stderr as JSON (LOG_LEVEL). Uploads live in /app/storage/uploads: mount a volume there
-#   (object storage is the planned replacement, which will also make the API fully stateless).
+#   Logs go to stdout/stderr as JSON (LOG_LEVEL).
+#   Uploads: STORAGE_DRIVER=s3 (any S3-compatible bucket) keeps the container stateless; the default
+#   local driver writes to /app/storage/uploads, so mount a persistent volume there and run ONE instance.
 #   Run migrations before/with each release:  docker run --rm --env-file ... pslaser/node-api node scripts/migrate.js up
 FROM node:24-slim
 WORKDIR /app

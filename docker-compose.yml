@@ -26,6 +26,16 @@ x-node-api: &node-api
     TRUST_PROXY: "false"                        # only the website calls this API, directly (no proxy in between)
     CORS_ORIGINS: https://pslaser.example        # browsers never call node-api directly; production needs a valid https origin
     LOG_LEVEL: info
+    # Uploads: local volume by default (single instance). For several instances / no volume set STORAGE_DRIVER=s3 + S3_* in .env.
+    STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+    STORAGE_LOCAL_PERSISTENT: "true"            # the `uploads` volume below is persistent; silences the production warning
+    S3_ENDPOINT: ${S3_ENDPOINT:-}
+    S3_BUCKET: ${S3_BUCKET:-}
+    S3_REGION: ${S3_REGION:-}
+    S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+    S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+    # Shared rate-limit counters. Start Redis with `docker compose --profile redis up` and set REDIS_URL=redis://redis:6379.
+    REDIS_URL: ${REDIS_URL:-}
 
 services:
   mysql:
@@ -66,6 +76,17 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+
+  redis:                                         # optional: docker compose --profile redis up  (+ REDIS_URL=redis://redis:6379)
+    profiles: ["redis"]
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]   # counters only: nothing worth persisting
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   web:
     build:

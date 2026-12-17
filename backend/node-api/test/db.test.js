@@ -86,6 +86,58 @@ describe('real migrations on the pslaser database', () => {
   });
 });
 
+describe('migration 002 (enquiries.created_at)', () => {
+  const indexCols = async (db) => {
+    const [rows] = await admin.query(
+      `SELECT GROUP_CONCAT(column_name ORDER BY seq_in_index) AS cols FROM information_schema.statistics
+        WHERE table_schema = ? AND table_name = 'enquiries' AND index_name = 'idx_enquiries_created' GROUP BY index_name`,
+      [db],
+    );
+    return rows[0]?.cols ?? null;
+  };
+
+  test('creates the index on the real database; re-running is a no-op', async () => {
+    await applyMigrations();
+    assert.equal(await indexCols(config.db.database), 'created_at');
+    assert.ok((await migrationStatus()).applied.includes('002_add_enquiries_created_at_index.sql'));
+    assert.deepEqual((await applyMigrations()).applied, []);
+  });
+
+  test('on a database that has the old table without the index: adds it; where it already exists: leaves it', async () => {
+    const { db, connection } = await scratch();
+    await admin.query(`CREATE TABLE \`${db}\`.enquiries (id INT AUTO_INCREMENT PRIMARY KEY, status VARCHAR(20), created_at TIMESTAMP NULL)`);
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mig002-'));
+    tmpDirs.push(dir);
+    await fs.copyFile(path.resolve(config.paths.migrations, '002_add_enquiries_created_at_index.sql'), path.join(dir, '002_add_enquiries_created_at_index.sql'));
+    assert.equal(await indexCols(db), null);
+    assert.deepEqual((await applyMigrations({ dir, connection })).applied, ['002_add_enquiries_created_at_index.sql']);
+    assert.equal(await indexCols(db), 'created_at');
+
+    // pre-existing index (database built from the current schema.sql): the script must not fail or duplicate it
+    await admin.query(`DELETE FROM \`${db}\`.schema_migrations`);
+    assert.deepEqual((await applyMigrations({ dir, connection })).applied, ['002_add_enquiries_created_at_index.sql']);
+    const [[{ n }]] = await admin.query(`SELECT COUNT(*) AS n FROM information_schema.statistics WHERE table_schema = ? AND table_name = 'enquiries' AND index_name = 'idx_enquiries_created'`, [db]);
+    assert.equal(Number(n), 1);
+  });
+
+  test('unfiltered admin list (ORDER BY created_at DESC, id DESC LIMIT n) sorts without a filesort', async () => {
+    const explain = async (index) => {
+      const [plan] = await admin.query(
+        `EXPLAIN SELECT * FROM \`${config.db.database}\`.enquiries FORCE INDEX (${index}) ORDER BY created_at DESC, id DESC LIMIT 20`,
+      );
+      return plan.map((r) => `${r.key}|${r.Extra ?? ''}`).join(' ');
+    };
+    const plan = await explain('idx_enquiries_created');
+    assert.match(plan, /idx_enquiries_created/);
+    assert.doesNotMatch(plan, /filesort/i);
+  });
+
+  test('schema.sql defines the same index (kept in sync)', async () => {
+    const schema = await fs.readFile(path.resolve(config.paths.migrations, '..', 'schema.sql'), 'utf8');
+    assert.match(schema, /INDEX idx_enquiries_created \(created_at\)/);
+  });
+});
+
 describe('MySQL TLS options', () => {
   test('off by default; DB_SSL=true verifies certificates unless told otherwise', () => {
     assert.equal(buildSslOptions({}), undefined);

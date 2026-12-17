@@ -66,20 +66,21 @@ src/
   app.js             Express app factory: middleware chain + routers + 404/error handler
   config/            index.js (dotenv, paths), file-rules.cjs (CommonJS, loaded via createRequire)
   db/pool.js         mysql2/promise pool, ping, withTransaction
+  storage/           upload adapters behind one interface: local.js (disk), s3.js (S3-compatible), index.js (STORAGE_DRIVER routing)
   routes/            health, catalogue, enquiries, logs
   middleware/        request-id, request-logger, cors, auth (JWT), validate (zod), upload (multer), rate-limit, error-handler
   services/          enquiry-service (SQL), catalogue-service (60 s cache)
   schemas/           zod request schemas
   events/            EventEmitter 'enquiry:created' -> WhatsApp link + audit log
-  utils/             ids (crypto), whatsapp, file-logger (write streams), async-handler, http-error
+  utils/             ids (crypto), whatsapp, file-logger (write streams), async-handler, http-error, redis (optional shared rate-limit store)
 public/              API docs page, CSS, JS, logo, favicon (express.static)
-storage/uploads/     private drawings (random names, never served statically)
+storage/uploads/     private drawings with STORAGE_DRIVER=local (random names, never served statically)
 storage/logs/        requests.log, events.log (only with LOG_TO_FILE=true; the real log is stdout)
-test/                api.test.js (integration), units.test.js
+test/                api.test.js (integration), storage*.test.js (adapters + S3 through a fake S3 server), env-storage, redis, db (migrations), units
 ```
 
 Security notes: uploads are checked by extension + MIME whitelist and, for pdf/png/jpg, by
-magic bytes; a failed request never leaves a file behind. JWTs are verified with the
+magic bytes before anything is stored; a request that fails after the upload deletes the stored object again. JWTs are verified with the
 algorithm pinned to HS256. The JWT secret in `.env.example` is the shared dev value;
 set a real one (same as Spring) before any deployment.
 
@@ -89,5 +90,8 @@ set a real one (same as Spring) before any deployment.
   `uncaughtException` / `unhandledRejection` are logged, the server drains and exits 1.
 - **Config is validated at start** (`npm run check-env`); in production missing/insecure values stop the process.
 - **Migrations:** `npm run migrate` / `npm run migrate:status` (see `../db/migrations/README.md`). **TLS to MySQL:** `DB_SSL`, `DB_SSL_CA`.
+- **Uploads (`STORAGE_DRIVER`):** `local` (default, `storage/uploads`) or `s3` (R2, AWS S3, MinIO, ... via `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`). The bucket is private; staff download through `GET /api/enquiries/:id/drawing`, which streams the object, so no bucket URL is ever exposed. Rows keep the locator they were saved with, so switching drivers keeps old drawings readable.
+  Try S3 locally without a cloud account: run any S3-compatible server (for example `docker run -p 9190:9090 adobe/s3mock`, or a MinIO binary), create a bucket, then set `STORAGE_DRIVER=s3 S3_ENDPOINT=http://localhost:9190 S3_BUCKET=<bucket> S3_ACCESS_KEY_ID=<any> S3_SECRET_ACCESS_KEY=<any>` (http endpoints are allowed outside production only). `npm test` already covers the S3 driver without any server (fake S3 inside the test run).
+- **Several instances:** set `STORAGE_DRIVER=s3` and `REDIS_URL` (shared enquiry rate-limit counters; unset = in-memory; Redis outage = fail-open). Everything else in the API is stateless.
 - **Docker:** `docker build -f backend/node-api/Dockerfile -t pslaser/node-api backend` (context is `backend/`). Full local stack: root `docker-compose.yml`.
 - **Operations:** see the root `RUNBOOK.md`.
